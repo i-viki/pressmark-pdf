@@ -1,5 +1,7 @@
 # Pressmark — Client-Side PDF Editor & Toolkit
 
+**Live Demo:** [pressmark-pdf.vercel.app](https://pressmark-pdf.vercel.app/)
+
 **Pressmark** is a full-fledged, privacy-first React + TypeScript PDF editor and document toolkit that runs **100% in the browser** — no server uploads, no file size tracking, and offline-capable WebAssembly + Worker processing.
 
 Built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **pdf-lib**, **PDF.js (`pdfjs-dist`)**, **QPDF 12.4 WebAssembly (`@wasm-zoo/qpdf`)**, and **JSZip**.
