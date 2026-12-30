@@ -8,6 +8,7 @@ import {
   FileText,
   FileUp,
   Globe,
+  Home,
   Image as ImageIcon,
   Lock,
   Minimize2,
@@ -38,6 +39,7 @@ import { WatermarkTool } from './components/tools/WatermarkTool';
 import { ProtectMetaTool } from './components/tools/ProtectMetaTool';
 import { UnlockPdfTool } from './components/tools/UnlockPdfTool';
 import { ExtractTextTool } from './components/tools/ExtractTextTool';
+import { LandingPage } from './components/landing/LandingPage';
 
 interface NavSection {
   title: string;
@@ -139,6 +141,7 @@ const NAV_SECTIONS: NavSection[] = [
 ];
 
 export function App() {
+  const [view, setView] = useState<'landing' | 'studio'>('landing');
   const [activeTool, setActiveTool] = useState<ToolId>('editor');
   const [activePdf, setActivePdf] = useState<LoadedPdf | null>(null);
   const [pdfJsDoc, setPdfJsDoc] = useState<PDFDocumentProxy | null>(null);
@@ -221,6 +224,28 @@ export function App() {
     await loadBytesAsActivePdf(bytes, name);
   };
 
+  if (view === 'landing') {
+    return (
+      <LandingPage
+        activePdf={activePdf}
+        onEnterStudio={(toolId) => {
+          if (toolId) setActiveTool(toolId);
+          setView('studio');
+        }}
+        onUploadAndEnter={async (files, toolId) => {
+          await handleUploadFiles(files);
+          if (toolId) setActiveTool(toolId);
+          setView('studio');
+        }}
+        onLoadSampleAndEnter={async () => {
+          await handleLoadSample();
+          setActiveTool('editor');
+          setView('studio');
+        }}
+      />
+    );
+  }
+
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-zinc-950 text-zinc-100">
       <input
@@ -238,29 +263,45 @@ export function App() {
       {/* Top Studio Header */}
       <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-zinc-800 bg-zinc-950 px-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 ring-1 ring-zinc-800">
-            <svg viewBox="0 0 64 64" fill="none" className="h-6 w-6">
-              <path
-                d="M16 12C16 10.8954 16.8954 10 18 10H38L48 20V52C48 53.1046 47.1046 54 46 54H18C16.8954 54 16 53.1046 16 52V12Z"
-                fill="#FAFAFA"
-              />
-              <path
-                d="M38 10L48 20H40C38.8954 20 38 19.1046 38 18V10Z"
-                fill="#D4D4D8"
-              />
-              <rect x="22" y="27" width="15" height="4.5" rx="1.5" fill="#EA580C" />
-              <rect x="22" y="35" width="20" height="3" rx="1.5" fill="#27272A" />
-              <rect x="22" y="41" width="13" height="3" rx="1.5" fill="#71717A" />
-            </svg>
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold tracking-tight text-zinc-100">Pressmark</h1>
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400 ring-1 ring-emerald-500/20">
-                <Lock className="h-2.5 w-2.5" /> 100% Client-Side
-              </span>
+          <button
+            type="button"
+            onClick={() => setView('landing')}
+            title="Back to Pressmark Home"
+            className="flex items-center gap-3 rounded-xl pr-2 text-left transition hover:opacity-90"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 ring-1 ring-zinc-800">
+              <svg viewBox="0 0 64 64" fill="none" className="h-6 w-6">
+                <path
+                  d="M16 12C16 10.8954 16.8954 10 18 10H38L48 20V52C48 53.1046 47.1046 54 46 54H18C16.8954 54 16 53.1046 16 52V12Z"
+                  fill="#FAFAFA"
+                />
+                <path
+                  d="M38 10L48 20H40C38.8954 20 38 19.1046 38 18V10Z"
+                  fill="#D4D4D8"
+                />
+                <rect x="22" y="27" width="15" height="4.5" rx="1.5" fill="#EA580C" />
+                <rect x="22" y="35" width="20" height="3" rx="1.5" fill="#27272A" />
+                <rect x="22" y="41" width="13" height="3" rx="1.5" fill="#71717A" />
+              </svg>
             </div>
-          </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-sm font-bold tracking-tight text-zinc-100">Pressmark</h1>
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400 ring-1 ring-emerald-500/20">
+                  <Lock className="h-2.5 w-2.5" /> 100% Client-Side
+                </span>
+              </div>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('landing')}
+            title="Back to Landing Page"
+            className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-2 py-1 text-[11px] font-medium text-zinc-400 ring-1 ring-zinc-800 transition hover:text-zinc-100"
+          >
+            <Home className="h-3 w-3" />
+            Home
+          </button>
         </div>
 
         <div className="flex items-center gap-2.5">
