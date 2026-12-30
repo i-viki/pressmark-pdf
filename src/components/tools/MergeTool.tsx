@@ -133,17 +133,17 @@ export const MergeTool: React.FC<MergeToolProps> = ({
     <div className="mx-auto max-w-5xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-black">Merge Multiple PDFs</h2>
-          <p className="mt-1 text-sm text-[#58635b]">
+          <h2 className="text-xl font-bold text-[var(--pm-ink)]">Merge Multiple PDFs</h2>
+          <p className="mt-1 text-sm text-[var(--pm-ink-muted)]">
             Combine multiple PDF files in any order, filter specific page ranges per file, and export as one PDF.
           </p>
         </div>
         {activePdf && (
           <button
             onClick={addActivePdf}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3.5 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-3.5 py-2 text-xs font-medium text-[var(--pm-ink-body)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)]"
           >
-            <Plus className="h-3.5 w-3.5 text-[#08872b]" />
+            <Plus className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
             Add Active PDF ({activePdf.name})
           </button>
         )}
@@ -161,14 +161,14 @@ export const MergeTool: React.FC<MergeToolProps> = ({
       {items.length > 0 && (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-2.5 lg:col-span-2">
-            <div className="flex items-center justify-between text-xs text-[#58635b] px-1">
+            <div className="flex items-center justify-between text-xs text-[var(--pm-ink-muted)] px-1">
               <span>{items.length} file(s) · {totalInputPages} total source pages</span>
               <button
                 onClick={() => {
                   setItems([]);
                   setResultBytes(null);
                 }}
-                className="text-rose-700 hover:text-rose-700"
+                className="text-[var(--pm-danger-text)] hover:text-[var(--pm-danger-text)]"
               >
                 Clear list
               </button>
@@ -177,18 +177,18 @@ export const MergeTool: React.FC<MergeToolProps> = ({
             {items.map((item, idx) => (
               <div
                 key={item.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#d2d9d4] bg-[#f2f5f3] p-3.5"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-3.5"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ebf9f4] text-xs font-mono font-semibold text-[#0d6731]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--pm-accent-wash)] text-xs font-mono font-semibold text-[var(--pm-accent-deep-text)]">
                     {idx + 1}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <FileText className="h-3.5 w-3.5 shrink-0 text-[#58635b]" />
-                      <p className="truncate text-sm font-medium text-black">{item.name}</p>
+                      <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--pm-ink-muted)]" />
+                      <p className="truncate text-sm font-medium text-[var(--pm-ink)]">{item.name}</p>
                     </div>
-                    <p className="mt-0.5 text-xs text-[#58635b] font-mono">
+                    <p className="mt-0.5 text-xs text-[var(--pm-ink-muted)] font-mono">
                       {item.pageCount} pages · {formatBytes(item.size)}
                     </p>
                   </div>
@@ -196,19 +196,19 @@ export const MergeTool: React.FC<MergeToolProps> = ({
 
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] text-[#58635b]">Pages:</span>
+                    <span className="text-[11px] text-[var(--pm-ink-muted)]">Pages:</span>
                     <input
                       type="text"
                       value={item.pageRange}
                       onChange={(e) => updateRange(item.id, e.target.value)}
                       placeholder="all or 1-3,5"
-                      className="w-24 rounded-lg border border-[#b6bfb8] bg-white px-2 py-1 text-xs font-mono text-[#1f2328] outline-none focus:border-[#08872b]"
+                      className="w-24 rounded-lg border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-2 py-1 text-xs font-mono text-[var(--pm-ink-body)] outline-none focus:border-[#08872b]"
                     />
                   </div>
                   <button
                     onClick={() => moveItem(idx, -1)}
                     disabled={idx === 0}
-                    className="rounded-lg p-1.5 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black disabled:opacity-30"
+                    className="rounded-lg p-1.5 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)] disabled:opacity-30"
                     title="Move up"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
@@ -216,14 +216,14 @@ export const MergeTool: React.FC<MergeToolProps> = ({
                   <button
                     onClick={() => moveItem(idx, 1)}
                     disabled={idx === items.length - 1}
-                    className="rounded-lg p-1.5 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black disabled:opacity-30"
+                    className="rounded-lg p-1.5 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)] disabled:opacity-30"
                     title="Move down"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => removeItem(item.id)}
-                    className="rounded-lg p-1.5 text-[#58635b] hover:bg-rose-50 hover:text-rose-700"
+                    className="rounded-lg p-1.5 text-[var(--pm-ink-muted)] hover:bg-rose-50 hover:text-[var(--pm-danger-text)]"
                     title="Remove"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -233,30 +233,30 @@ export const MergeTool: React.FC<MergeToolProps> = ({
             ))}
           </div>
 
-          <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5 h-fit">
-            <h3 className="text-sm font-semibold text-black">Merge Options</h3>
+          <div className="space-y-4 rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-5 h-fit">
+            <h3 className="text-sm font-semibold text-[var(--pm-ink)]">Merge Options</h3>
             <div>
-              <label className="block text-xs text-[#58635b] mb-1.5">Output filename</label>
+              <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">Output filename</label>
               <input
                 type="text"
                 value={outputName}
                 onChange={(e) => setOutputName(e.target.value)}
-                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black outline-none focus:border-[#08872b]"
+                className="w-full rounded-[6px] border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-3 py-2 text-xs text-[var(--pm-ink)] outline-none focus:border-[#08872b]"
               />
             </div>
 
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[#1f2328]">
+            <label className="flex items-start gap-2.5 cursor-pointer text-xs text-[var(--pm-ink-body)]">
               <input
                 type="checkbox"
                 checked={insertBlankSeparators}
                 onChange={(e) => setInsertBlankSeparators(e.target.checked)}
-                className="mt-0.5 rounded border-[#b6bfb8] bg-white accent-[#08872b]"
+                className="mt-0.5 rounded border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] accent-[#08872b]"
               />
               <span>Insert a blank separator page between merged documents</span>
             </label>
 
             {error && (
-              <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
+              <div className="rounded-[6px] border border-[var(--pm-danger-border)] bg-[var(--pm-danger-bg)] p-3 text-xs text-[var(--pm-danger-text)]">
                 {error}
               </div>
             )}
@@ -271,8 +271,8 @@ export const MergeTool: React.FC<MergeToolProps> = ({
             </button>
 
             {resultBytes && (
-              <div className="space-y-2.5 rounded-[6px] border border-[#08872b]/40 bg-[#ebf9f4] p-3.5">
-                <p className="text-xs font-medium text-[#0d6731]">
+              <div className="space-y-2.5 rounded-[6px] border border-[#08872b]/40 bg-[var(--pm-accent-wash)] p-3.5">
+                <p className="text-xs font-medium text-[var(--pm-accent-deep-text)]">
                   Merged PDF ready ({formatBytes(resultBytes.length)})
                 </p>
                 <div className="flex flex-col gap-2">
@@ -294,7 +294,7 @@ export const MergeTool: React.FC<MergeToolProps> = ({
                         outputName.endsWith('.pdf') ? outputName : `${outputName}.pdf`
                       )
                     }
-                    className="flex items-center justify-center gap-1.5 rounded-lg bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] hover:bg-[#e4e7e5]"
+                    className="flex items-center justify-center gap-1.5 rounded-lg bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] hover:bg-[var(--pm-control-hover)]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" /> Open in Visual Editor
                   </button>

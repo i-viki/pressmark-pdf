@@ -92,21 +92,21 @@ export const SplitTool: React.FC<SplitToolProps> = ({
     <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-black">Split & Extract Pages</h2>
-          <p className="mt-1 text-sm text-[#58635b]">
+          <h2 className="text-xl font-bold text-[var(--pm-ink)]">Split & Extract Pages</h2>
+          <p className="mt-1 text-sm text-[var(--pm-ink-muted)]">
             Click pages below or enter ranges (`1-3, 5`), split every N pages, or burst every page into its own PDF.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setRangeText('all')}
-            className="rounded-lg bg-[#f0f0f0] px-3 py-1.5 text-xs text-[#1f2328] hover:bg-[#e4e7e5]"
+            className="rounded-lg bg-[var(--pm-control-fill)] px-3 py-1.5 text-xs text-[var(--pm-ink-body)] hover:bg-[var(--pm-control-hover)]"
           >
             Select All
           </button>
           <button
             onClick={() => setRangeText('')}
-            className="rounded-lg bg-[#f0f0f0] px-3 py-1.5 text-xs text-[#1f2328] hover:bg-[#e4e7e5]"
+            className="rounded-lg bg-[var(--pm-control-fill)] px-3 py-1.5 text-xs text-[var(--pm-ink-body)] hover:bg-[var(--pm-control-hover)]"
           >
             Clear
           </button>
@@ -125,15 +125,15 @@ export const SplitTool: React.FC<SplitToolProps> = ({
                 onClick={() => togglePage(idx)}
                 className={`group relative flex flex-col items-center rounded-[6px] border p-2.5 transition ${
                   selected
-                    ? 'border-[#08872b] bg-[#ebf9f4] ring-1 ring-[#08872b]/30'
-                    : 'border-[#d2d9d4] bg-[#f9fbf9] hover:border-[#b6bfb8]'
+                    ? 'border-[#08872b] bg-[var(--pm-accent-wash)] ring-1 ring-[#08872b]/30'
+                    : 'border-[var(--pm-hairline)] bg-[var(--pm-surface-pill)] hover:border-[var(--pm-hairline-strong)]'
                 }`}
               >
                 <div
                   className={`absolute right-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] ${
                     selected
                       ? 'border-[#08872b] bg-[#08872b] text-white'
-                      : 'border-[#b6bfb8] bg-[#f2f5f3] text-transparent'
+                      : 'border-[var(--pm-hairline-strong)] bg-[var(--pm-surface-soft)] text-transparent'
                   }`}
                 >
                   <Check className="h-3 w-3" />
@@ -141,15 +141,15 @@ export const SplitTool: React.FC<SplitToolProps> = ({
                 <div className="overflow-hidden rounded-lg shadow">
                   <PdfPageCanvas pdfDoc={pdfJsDoc} pageNumber={idx + 1} scale={0.24} />
                 </div>
-                <span className="mt-2 text-xs font-mono text-[#1f2328]">Page {idx + 1}</span>
+                <span className="mt-2 text-xs font-mono text-[var(--pm-ink-body)]">Page {idx + 1}</span>
               </button>
             );
           })}
         </div>
 
         {/* Options Panel */}
-        <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5 h-fit">
-          <h3 className="text-sm font-semibold text-black">Split Mode</h3>
+        <div className="space-y-4 rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-5 h-fit">
+          <h3 className="text-sm font-semibold text-[var(--pm-ink)]">Split Mode</h3>
           <div className="space-y-2">
             {[
               { id: 'extract-single', label: 'Extract selected into 1 PDF' },
@@ -160,8 +160,8 @@ export const SplitTool: React.FC<SplitToolProps> = ({
                 key={m.id}
                 className={`flex cursor-pointer items-center gap-2.5 rounded-[6px] border px-3 py-2.5 text-xs transition ${
                   mode === m.id
-                    ? 'border-[#08872b] bg-[#ebf9f4] text-black'
-                    : 'border-[#d2d9d4] bg-white text-[#58635b] hover:border-[#b6bfb8]'
+                    ? 'border-[#08872b] bg-[var(--pm-accent-wash)] text-[var(--pm-ink)]'
+                    : 'border-[var(--pm-hairline)] bg-[var(--pm-canvas)] text-[var(--pm-ink-muted)] hover:border-[var(--pm-hairline-strong)]'
                 }`}
               >
                 <input
@@ -177,7 +177,7 @@ export const SplitTool: React.FC<SplitToolProps> = ({
 
           {mode !== 'every-n' ? (
             <div>
-              <label className="block text-xs text-[#58635b] mb-1.5">
+              <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">
                 Page range ({selectedSet.size} selected)
               </label>
               <input
@@ -185,25 +185,25 @@ export const SplitTool: React.FC<SplitToolProps> = ({
                 value={rangeText}
                 onChange={(e) => setRangeText(e.target.value)}
                 placeholder="e.g. 1-3, 5, 8-"
-                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs font-mono text-black outline-none focus:border-[#08872b]"
+                className="w-full rounded-[6px] border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-3 py-2 text-xs font-mono text-[var(--pm-ink)] outline-none focus:border-[#08872b]"
               />
             </div>
           ) : (
             <div>
-              <label className="block text-xs text-[#58635b] mb-1.5">Pages per output PDF</label>
+              <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">Pages per output PDF</label>
               <input
                 type="number"
                 min={1}
                 max={activePdf.pageCount}
                 value={everyN}
                 onChange={(e) => setEveryN(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs font-mono text-black outline-none focus:border-[#08872b]"
+                className="w-full rounded-[6px] border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-3 py-2 text-xs font-mono text-[var(--pm-ink)] outline-none focus:border-[#08872b]"
               />
             </div>
           )}
 
           {error && (
-            <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
+            <div className="rounded-[6px] border border-[var(--pm-danger-border)] bg-[var(--pm-danger-bg)] p-3 text-xs text-[var(--pm-danger-text)]">
               {error}
             </div>
           )}
@@ -218,9 +218,9 @@ export const SplitTool: React.FC<SplitToolProps> = ({
           </button>
 
           {results.length > 0 && (
-            <div className="space-y-2.5 rounded-[6px] border border-[#08872b]/40 bg-[#ebf9f4] p-3.5">
+            <div className="space-y-2.5 rounded-[6px] border border-[#08872b]/40 bg-[var(--pm-accent-wash)] p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#0d6731]">
+                <span className="text-xs font-semibold text-[var(--pm-accent-deep-text)]">
                   {results.length} PDF{results.length > 1 ? 's' : ''} generated
                 </span>
                 {results.length > 1 && (
@@ -236,25 +236,25 @@ export const SplitTool: React.FC<SplitToolProps> = ({
                 {results.map((file) => (
                   <div
                     key={file.name}
-                    className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-lg bg-[var(--pm-canvas)] px-2.5 py-1.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-[#1f2328]">{file.name}</p>
-                      <p className="text-[10px] font-mono text-[#58635b]">
+                      <p className="truncate text-[var(--pm-ink-body)]">{file.name}</p>
+                      <p className="text-[10px] font-mono text-[var(--pm-ink-muted)]">
                         {formatBytes(file.bytes.length)}
                       </p>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={() => onOpenResultInEditor(file.bytes, file.name)}
-                        className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
+                        className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)]"
                         title="Open in Editor"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => downloadPdfBytes(file.bytes, file.name)}
-                        className="rounded p-1 text-[#08872b] hover:bg-[#0d6731]/20"
+                        className="rounded p-1 text-[var(--pm-accent-text)] hover:bg-[#0d6731]/20"
                         title="Download"
                       >
                         <Download className="h-3.5 w-3.5" />

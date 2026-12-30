@@ -11,8 +11,19 @@
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Mona+Sans:ital,wght@0,400..600;1,400..600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('pressmark-theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {}
+      })();
+    </script>
   </head>
-  <body class="bg-white text-[#1f2328] antialiased selection:bg-[#ebf9f4] selection:text-[#0d6731]">
+  <body class="bg-[var(--pm-canvas)] text-[var(--pm-ink-body)] antialiased selection:bg-[var(--pm-accent-wash)] selection:text-[var(--pm-accent-deep-text)]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

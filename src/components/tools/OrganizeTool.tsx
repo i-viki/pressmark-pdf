@@ -159,8 +159,8 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
     <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-black">Organize, Rotate & Reorder Pages</h2>
-          <p className="mt-1 text-sm text-[#58635b]">
+          <h2 className="text-xl font-bold text-[var(--pm-ink)]">Organize, Rotate & Reorder Pages</h2>
+          <p className="mt-1 text-sm text-[var(--pm-ink-muted)]">
             Drag cards to reorder, rotate pages individually or all at once, duplicate, delete, or insert blank pages.
           </p>
         </div>
@@ -168,25 +168,25 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => rotateAll(-90)}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)]"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Rotate All Left
           </button>
           <button
             onClick={() => rotateAll(90)}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)]"
           >
             <RotateCw className="h-3.5 w-3.5" /> Rotate All Right
           </button>
           <button
             onClick={reverseAll}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)]"
           >
             <ArrowLeftRight className="h-3.5 w-3.5" /> Reverse Order
           </button>
           <button
             onClick={resetAll}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f2f5f3] px-3 py-2 text-xs font-medium text-[#58635b] ring-1 ring-[#d2d9d4] hover:text-[#1f2328]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-surface-soft)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-muted)] ring-1 ring-[var(--pm-hairline)] hover:text-[var(--pm-ink-body)]"
           >
             <Undo2 className="h-3.5 w-3.5" /> Reset
           </button>
@@ -194,7 +194,7 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
       </div>
 
       {error && (
-        <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
+        <div className="rounded-[6px] border border-[var(--pm-danger-border)] bg-[var(--pm-danger-bg)] p-3 text-xs text-[var(--pm-danger-text)]">
           {error}
         </div>
       )}
@@ -216,14 +216,14 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
               });
               setDragIndex(null);
             }}
-            className={`group flex flex-col justify-between rounded-[8px] border bg-[#f2f5f3] p-3 transition cursor-grab active:cursor-grabbing ${
+            className={`group flex flex-col justify-between rounded-[8px] border bg-[var(--pm-surface-soft)] p-3 transition cursor-grab active:cursor-grabbing ${
               dragIndex === idx
                 ? 'border-[#08872b] opacity-60'
-                : 'border-[#d2d9d4] hover:border-[#b6bfb8]'
+                : 'border-[var(--pm-hairline)] hover:border-[var(--pm-hairline-strong)]'
             }`}
           >
-            <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[#58635b]">
-              <span className="rounded bg-[#f0f0f0] px-1.5 py-0.5 text-[#1f2328]">
+            <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[var(--pm-ink-muted)]">
+              <span className="rounded bg-[var(--pm-control-fill)] px-1.5 py-0.5 text-[var(--pm-ink-body)]">
                 #{idx + 1}
               </span>
               <span>
@@ -232,7 +232,7 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
               </span>
             </div>
 
-            <div className="flex flex-1 items-center justify-center overflow-hidden rounded-[6px] bg-white p-2 min-h-[150px]">
+            <div className="flex flex-1 items-center justify-center overflow-hidden rounded-[6px] bg-[var(--pm-canvas)] p-2 min-h-[150px]">
               <PdfPageCanvas
                 pdfDoc={pdfJsDoc}
                 pageNumber={item.sourcePageIndex >= 0 ? item.sourcePageIndex + 1 : 0}
@@ -242,12 +242,12 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
               />
             </div>
 
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t border-[#d2d9d4] pt-2">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t border-[var(--pm-hairline)] pt-2">
               <div className="flex items-center gap-0.5">
                 <button
                   onClick={() => movePage(idx, -1)}
                   disabled={idx === 0}
-                  className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black disabled:opacity-25"
+                  className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)] disabled:opacity-25"
                   title="Move earlier"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
                 <button
                   onClick={() => movePage(idx, 1)}
                   disabled={idx === plan.length - 1}
-                  className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black disabled:opacity-25"
+                  className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)] disabled:opacity-25"
                   title="Move later"
                 >
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -264,35 +264,35 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
               <div className="flex items-center gap-0.5">
                 <button
                   onClick={() => rotateOne(item.id, -90)}
-                  className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
+                  className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)]"
                   title="Rotate 90° CCW"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => rotateOne(item.id, 90)}
-                  className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
+                  className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)]"
                   title="Rotate 90° CW"
                 >
                   <RotateCw className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => duplicatePage(idx)}
-                  className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
+                  className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)]"
                   title="Duplicate page"
                 >
                   <Copy className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => insertBlankAfter(idx)}
-                  className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
+                  className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)]"
                   title="Insert blank page after"
                 >
                   <FilePlus className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => deletePage(item.id)}
-                  className="rounded p-1 text-[#58635b] hover:bg-rose-100 hover:text-rose-700"
+                  className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-rose-100 hover:text-[var(--pm-danger-text)]"
                   title="Delete page"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -304,18 +304,18 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
       </div>
 
       {/* Bottom Sticky Action Bar */}
-      <div className="sticky bottom-4 flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] px-5 py-3.5 shadow-2xl backdrop-blur">
-        <div className="text-xs text-[#58635b]">
-          <span className="font-semibold text-black">{plan.length}</span> output pages · Source{' '}
-          <span className="font-mono text-[#1f2328]">{formatBytes(activePdf.size)}</span>
+      <div className="sticky bottom-4 flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] px-5 py-3.5 shadow-2xl backdrop-blur">
+        <div className="text-xs text-[var(--pm-ink-muted)]">
+          <span className="font-semibold text-[var(--pm-ink)]">{plan.length}</span> output pages · Source{' '}
+          <span className="font-mono text-[var(--pm-ink-body)]">{formatBytes(activePdf.size)}</span>
         </div>
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => handleSave(true)}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-4 py-2 text-xs font-semibold text-black ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-4 py-2 text-xs font-semibold text-[var(--pm-ink)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)] disabled:opacity-50"
           >
-            <Save className="h-3.5 w-3.5 text-[#08872b]" />
+            <Save className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
             Apply to Active Workspace
           </button>
           <button

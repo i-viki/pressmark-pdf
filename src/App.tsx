@@ -13,12 +13,14 @@ import {
   Lock,
   Menu,
   Minimize2,
+  Moon,
   PenTool,
   RotateCw,
   Scissors,
   ShieldCheck,
   Sparkles,
   Stamp,
+  Sun,
   Unlock,
   X,
 } from 'lucide-react';
@@ -143,6 +145,11 @@ const NAV_SECTIONS: NavSection[] = [
 ];
 
 export function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+      ? 'dark'
+      : 'light'
+  );
   const [view, setView] = useState<'landing' | 'studio'>('landing');
   const [activeTool, setActiveTool] = useState<ToolId>('editor');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -152,6 +159,17 @@ export function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('pressmark-theme', theme);
+    } catch {
+      // ignore storage quota/privacy errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
   const loadBytesAsActivePdf = async (bytes: Uint8Array, name: string) => {
     setLoadingPdf(true);
@@ -231,6 +249,8 @@ export function App() {
     return (
       <LandingPage
         activePdf={activePdf}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onEnterStudio={(toolId) => {
           if (toolId) setActiveTool(toolId);
           setView('studio');
@@ -250,7 +270,7 @@ export function App() {
   }
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-white text-[#1f2328]">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[var(--pm-canvas)] text-[var(--pm-ink-body)]">
       <input
         ref={fileInputRef}
         type="file"
@@ -263,14 +283,14 @@ export function App() {
         }}
       />
 
-      {/* Top Studio Header (Light theme, hairline-soft bottom rule) */}
-      <header className="flex h-[56px] shrink-0 items-center justify-between gap-2 border-b border-[#e4ebe6] bg-white px-3 sm:px-4">
+      {/* Top Studio Header */}
+      <header className="flex h-[56px] shrink-0 items-center justify-between gap-2 border-b border-[var(--pm-hairline-soft)] bg-[var(--pm-canvas)] px-3 sm:px-4">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open tool menu"
-            className="inline-flex md:hidden h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] text-black hover:bg-[#e4e7e5]"
+            className="inline-flex md:hidden h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -280,7 +300,7 @@ export function App() {
             title="Back to Pressmark Home"
             className="flex items-center gap-2.5 rounded-[6px] pr-1 text-left transition hover:opacity-85 min-w-0"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f2f5f3]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)]">
               <svg viewBox="0 0 64 64" fill="none" className="h-5 w-5">
                 <path
                   d="M16 12C16 10.8954 16.8954 10 18 10H38L48 20V52C48 53.1046 47.1046 54 46 54H18C16.8954 54 16 53.1046 16 52V12Z"
@@ -299,8 +319,10 @@ export function App() {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-[15px] font-medium tracking-tight text-black">Pressmark</h1>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#e4ebe6] bg-[#ebf9f4] px-2 py-0.5 font-mono text-[10px] font-medium text-[#0d6731]">
+                <h1 className="truncate text-[15px] font-medium tracking-tight text-[var(--pm-ink)]">
+                  Pressmark
+                </h1>
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[var(--pm-hairline-soft)] bg-[var(--pm-accent-wash)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--pm-accent-deep-text)]">
                   <Lock className="h-2.5 w-2.5" /> LOCAL
                 </span>
               </div>
@@ -310,40 +332,56 @@ export function App() {
             type="button"
             onClick={() => setView('landing')}
             title="Back to Landing Page"
-            className="hidden sm:inline-flex h-8 items-center gap-1 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-2.5 text-[12px] font-medium text-black transition hover:bg-[#e4e7e5]"
+            className="hidden sm:inline-flex h-8 items-center gap-1 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-2.5 text-[12px] font-medium text-[var(--pm-ink)] transition hover:bg-[var(--pm-control-hover)]"
           >
-            <Home className="h-3.5 w-3.5 text-[#58635b]" />
+            <Home className="h-3.5 w-3.5 text-[var(--pm-ink-muted)]" />
             Home
           </button>
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {activePdf && (
-            <div className="hidden md:flex items-center gap-2 rounded-[6px] border border-[#d2d9d4] bg-[#f9fbf9] px-3 py-1 text-xs">
-              <FileText className="h-3.5 w-3.5 text-[#08872b]" />
-              <span className="max-w-48 truncate font-medium text-black">{activePdf.name}</span>
-              <span className="font-mono text-[11px] text-[#58635b]">
+            <div className="hidden md:flex items-center gap-2 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-pill)] px-3 py-1 text-xs">
+              <FileText className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
+              <span className="max-w-48 truncate font-medium text-[var(--pm-ink)]">
+                {activePdf.name}
+              </span>
+              <span className="font-mono text-[11px] text-[var(--pm-ink-muted)]">
                 {activePdf.pageCount}p · {formatBytes(activePdf.size)}
               </span>
             </div>
           )}
 
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-3.5 w-3.5 text-[#5fed83]" />
+            ) : (
+              <Moon className="h-3.5 w-3.5 text-[#1f2328]" />
+            )}
+          </button>
+
           {!activePdf && (
             <button
               onClick={handleLoadSample}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-2.5 sm:px-3 text-[13px] font-medium text-black hover:bg-[#e4e7e5]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-2.5 sm:px-3 text-[13px] font-medium text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
               title="Load Sample PDF"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#08872b]" />
+              <Sparkles className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
               <span className="hidden sm:inline">Sample PDF</span>
             </button>
           )}
 
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-2.5 sm:px-3 text-[13px] font-medium text-black hover:bg-[#e4e7e5]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-2.5 sm:px-3 text-[13px] font-medium text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
           >
-            <FileUp className="h-3.5 w-3.5 text-[#08872b]" />
+            <FileUp className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
             <span>{activePdf ? 'Open' : 'Upload'}</span>
           </button>
 
@@ -363,7 +401,7 @@ export function App() {
       {/* Mobile Horizontal Tool Switcher Bar */}
       <nav
         aria-label="PDF Tools"
-        className="flex md:hidden shrink-0 items-center gap-1.5 overflow-x-auto border-b border-[#e4ebe6] bg-[#f2f5f3] px-3 py-2"
+        className="flex md:hidden shrink-0 items-center gap-1.5 overflow-x-auto border-b border-[var(--pm-hairline-soft)] bg-[var(--pm-surface-soft)] px-3 py-2"
       >
         {NAV_SECTIONS.flatMap((s) => s.items).map((item) => {
           const Icon = item.icon;
@@ -375,7 +413,7 @@ export function App() {
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-xs font-medium transition ${
                 active
                   ? 'bg-[#08872b] text-white'
-                  : 'border border-[#d2d9d4] bg-white text-[#1f2328]'
+                  : 'border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] text-[var(--pm-ink-body)]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -389,17 +427,17 @@ export function App() {
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
           />
-          <div className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col justify-between overflow-y-auto border-r border-[#d2d9d4] bg-[#f2f5f3] p-4">
+          <div className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col justify-between overflow-y-auto border-r border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-4">
             <div className="space-y-5">
-              <div className="flex items-center justify-between border-b border-[#d2d9d4] pb-3">
-                <span className="text-sm font-medium text-black">Pressmark Tools</span>
+              <div className="flex items-center justify-between border-b border-[var(--pm-hairline)] pb-3">
+                <span className="text-sm font-medium text-[var(--pm-ink)]">Pressmark Tools</span>
                 <button
                   onClick={() => setMobileNavOpen(false)}
                   aria-label="Close tool menu"
-                  className="rounded-[6px] p-1.5 text-[#58635b] hover:bg-[#e4e7e5] hover:text-black"
+                  className="rounded-[6px] p-1.5 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-hover)] hover:text-[var(--pm-ink)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -410,15 +448,15 @@ export function App() {
                   setMobileNavOpen(false);
                   setView('landing');
                 }}
-                className="flex w-full items-center gap-2.5 rounded-[6px] border border-[#d2d9d4] bg-white px-3 py-2 text-xs font-medium text-black"
+                className="flex w-full items-center gap-2.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] px-3 py-2 text-xs font-medium text-[var(--pm-ink)]"
               >
-                <Home className="h-4 w-4 text-[#08872b]" />
+                <Home className="h-4 w-4 text-[var(--pm-accent-text)]" />
                 Back to Home Page
               </button>
 
               {NAV_SECTIONS.map((section) => (
                 <div key={section.title} className="space-y-1">
-                  <p className="px-2 font-mono text-[10px] font-medium uppercase tracking-wider text-[#58635b]">
+                  <p className="px-2 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--pm-ink-muted)]">
                     {section.title}
                   </p>
                   {section.items.map((item) => {
@@ -433,18 +471,20 @@ export function App() {
                         }}
                         className={`flex w-full items-center gap-2.5 rounded-[6px] px-2.5 py-2 text-left transition ${
                           active
-                            ? 'border border-[#08872b]/30 bg-[#ebf9f4] text-[#0d6731]'
-                            : 'text-[#1f2328] hover:bg-white'
+                            ? 'border border-[#08872b]/40 bg-[var(--pm-accent-wash)] text-[var(--pm-accent-deep-text)]'
+                            : 'text-[var(--pm-ink-body)] hover:bg-[var(--pm-canvas)]'
                         }`}
                       >
                         <Icon
                           className={`h-4 w-4 shrink-0 ${
-                            active ? 'text-[#08872b]' : 'text-[#58635b]'
+                            active ? 'text-[var(--pm-accent-text)]' : 'text-[var(--pm-ink-muted)]'
                           }`}
                         />
                         <div className="min-w-0">
                           <p className="text-xs font-medium leading-tight">{item.label}</p>
-                          <p className="truncate text-[10px] text-[#58635b]">{item.shortDesc}</p>
+                          <p className="truncate text-[10px] text-[var(--pm-ink-muted)]">
+                            {item.shortDesc}
+                          </p>
                         </div>
                       </button>
                     );
@@ -453,8 +493,8 @@ export function App() {
               ))}
             </div>
 
-            <div className="mt-6 border-t border-[#d2d9d4] pt-3 space-y-2">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[#58635b]">
+            <div className="mt-6 border-t border-[var(--pm-hairline)] pt-3 space-y-2">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--pm-ink-muted)]">
                 Developer · Jayavignesh
               </p>
               <div className="flex gap-2">
@@ -462,7 +502,7 @@ export function App() {
                   href="https://jayavignesh.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-white px-2.5 py-2 text-xs font-medium text-[#0055d5]"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] px-2.5 py-2 text-xs font-medium text-[var(--pm-link)]"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   Website
@@ -471,7 +511,7 @@ export function App() {
                   href="https://www.linkedin.com/in/jayavigneshj/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-white px-2.5 py-2 text-xs font-medium text-[#0055d5]"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] px-2.5 py-2 text-xs font-medium text-[var(--pm-link)]"
                 >
                   LinkedIn
                 </a>
@@ -482,7 +522,7 @@ export function App() {
       )}
 
       {loadError && (
-        <div className="flex items-center justify-between border-b border-rose-300 bg-rose-50 px-4 py-2 text-xs text-rose-800">
+        <div className="flex items-center justify-between border-b border-[var(--pm-danger-border)] bg-[var(--pm-danger-bg)] px-4 py-2 text-xs text-[var(--pm-danger-text)]">
           <span>{loadError}</span>
           <button onClick={() => setLoadError(null)} className="underline">
             Dismiss
@@ -493,11 +533,11 @@ export function App() {
       {/* Main Studio Body */}
       <div className="flex flex-1 overflow-hidden">
         {/* Desktop Left Navigation Sidebar */}
-        <aside className="hidden md:flex w-56 shrink-0 flex-col justify-between overflow-y-auto border-r border-[#e4ebe6] bg-[#f2f5f3] p-3">
+        <aside className="hidden md:flex w-56 shrink-0 flex-col justify-between overflow-y-auto border-r border-[var(--pm-hairline-soft)] bg-[var(--pm-surface-soft)] p-3">
           <div className="space-y-5">
             {NAV_SECTIONS.map((section) => (
               <div key={section.title} className="space-y-1">
-                <p className="px-2.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#58635b]">
+                <p className="px-2.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--pm-ink-muted)]">
                   {section.title}
                 </p>
                 {section.items.map((item) => {
@@ -510,18 +550,20 @@ export function App() {
                       title={item.label}
                       className={`flex w-full items-center justify-start gap-2.5 rounded-[6px] px-2.5 py-2 text-left transition ${
                         active
-                          ? 'border border-[#08872b]/30 bg-[#ebf9f4] text-[#0d6731]'
-                          : 'text-[#1f2328] hover:bg-white'
+                          ? 'border border-[#08872b]/40 bg-[var(--pm-accent-wash)] text-[var(--pm-accent-deep-text)]'
+                          : 'text-[var(--pm-ink-body)] hover:bg-[var(--pm-canvas)]'
                       }`}
                     >
                       <Icon
                         className={`h-4 w-4 shrink-0 ${
-                          active ? 'text-[#08872b]' : 'text-[#58635b]'
+                          active ? 'text-[var(--pm-accent-text)]' : 'text-[var(--pm-ink-muted)]'
                         }`}
                       />
                       <div className="min-w-0">
                         <p className="text-xs font-medium leading-tight">{item.label}</p>
-                        <p className="truncate text-[10px] text-[#58635b]">{item.shortDesc}</p>
+                        <p className="truncate text-[10px] text-[var(--pm-ink-muted)]">
+                          {item.shortDesc}
+                        </p>
                       </div>
                     </button>
                   );
@@ -531,32 +573,32 @@ export function App() {
           </div>
 
           {/* Developer Attribution Card */}
-          <div className="mt-6 border-t border-[#d2d9d4] pt-3">
-            <div className="rounded-[6px] border border-[#d2d9d4] bg-white p-3 space-y-2">
+          <div className="mt-6 border-t border-[var(--pm-hairline)] pt-3">
+            <div className="rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] p-3 space-y-2">
               <div>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-wider text-[#58635b]">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--pm-ink-muted)]">
                   Developer
                 </p>
-                <p className="text-xs font-medium text-black">Jayavignesh</p>
+                <p className="text-xs font-medium text-[var(--pm-ink)]">Jayavignesh</p>
               </div>
               <div className="flex flex-col gap-1.5">
                 <a
                   href="https://jayavignesh.dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between rounded-[6px] border border-[#d2d9d4] bg-[#f9fbf9] px-2.5 py-1.5 text-[11px] font-medium text-[#0055d5] transition hover:border-[#0055d5]"
+                  className="inline-flex items-center justify-between rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-pill)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--pm-link)] transition hover:border-[var(--pm-link)]"
                 >
                   <span className="inline-flex items-center gap-1.5 truncate">
                     <Globe className="h-3 w-3 shrink-0" />
                     jayavignesh.dev
                   </span>
-                  <ExternalLink className="h-2.5 w-2.5 shrink-0 text-[#58635b]" />
+                  <ExternalLink className="h-2.5 w-2.5 shrink-0 text-[var(--pm-ink-muted)]" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/jayavigneshj/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between rounded-[6px] border border-[#d2d9d4] bg-[#f9fbf9] px-2.5 py-1.5 text-[11px] font-medium text-[#0055d5] transition hover:border-[#0055d5]"
+                  className="inline-flex items-center justify-between rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-pill)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--pm-link)] transition hover:border-[var(--pm-link)]"
                 >
                   <span className="inline-flex items-center gap-1.5 truncate">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3 shrink-0">
@@ -564,7 +606,7 @@ export function App() {
                     </svg>
                     LinkedIn
                   </span>
-                  <ExternalLink className="h-2.5 w-2.5 shrink-0 text-[#58635b]" />
+                  <ExternalLink className="h-2.5 w-2.5 shrink-0 text-[var(--pm-ink-muted)]" />
                 </a>
               </div>
             </div>
@@ -572,9 +614,9 @@ export function App() {
         </aside>
 
         {/* Active Tool Stage */}
-        <main className="relative flex-1 overflow-y-auto bg-white">
+        <main className="relative flex-1 overflow-y-auto bg-[var(--pm-canvas)]">
           {loadingPdf ? (
-            <div className="flex h-full items-center justify-center font-mono text-xs text-[#58635b]">
+            <div className="flex h-full items-center justify-center font-mono text-xs text-[var(--pm-ink-muted)]">
               Loading PDF document...
             </div>
           ) : (

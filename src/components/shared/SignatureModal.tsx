@@ -134,12 +134,12 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg rounded-[8px] border border-[#d2d9d4] bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#e4ebe6] px-5 py-3.5">
-          <h3 className="text-base font-medium text-black">Create Signature</h3>
+      <div className="w-full max-w-lg rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] shadow-xl">
+        <div className="flex items-center justify-between border-b border-[var(--pm-hairline-soft)] px-5 py-3.5">
+          <h3 className="text-base font-medium text-[var(--pm-ink)]">Create Signature</h3>
           <button
             onClick={onClose}
-            className="rounded-[6px] p-1.5 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
+            className="rounded-[6px] p-1.5 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -147,7 +147,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
         <div className="p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-[6px] border border-[#d2d9d4] bg-[#f2f5f3] p-1">
+            <div className="inline-flex rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-1">
               {[
                 { id: 'draw', label: 'Draw', icon: PenTool },
                 { id: 'type', label: 'Type', icon: Type },
@@ -161,7 +161,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                     className={`inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-medium transition ${
                       tab === t.id
                         ? 'bg-[#08872b] text-white'
-                        : 'text-[#58635b] hover:text-black'
+                        : 'text-[var(--pm-ink-muted)] hover:text-[var(--pm-ink)]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -173,13 +173,13 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
             {tab !== 'upload' && (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#58635b]">Ink:</span>
+                <span className="text-xs text-[var(--pm-ink-muted)]">Ink:</span>
                 {['#0f172a', '#0055d5', '#08872b'].map((c) => (
                   <button
                     key={c}
                     onClick={() => setInkColor(c)}
                     className={`h-6 w-6 rounded-full border-2 transition ${
-                      inkColor === c ? 'border-black scale-110' : 'border-[#d2d9d4]'
+                      inkColor === c ? 'border-black scale-110' : 'border-[var(--pm-hairline)]'
                     }`}
                     style={{ backgroundColor: c }}
                     title={c}
@@ -191,7 +191,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
           {tab === 'draw' && (
             <div className="space-y-2">
-              <div className="relative overflow-hidden rounded-[6px] border border-[#b6bfb8] bg-white">
+              <div className="relative overflow-hidden rounded-[6px] border border-[var(--pm-hairline-strong)] bg-white">
                 <canvas
                   ref={canvasRef}
                   width={560}
@@ -202,13 +202,13 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                   onPointerCancel={handlePointerUp}
                   className="h-44 w-full cursor-crosshair touch-none"
                 />
-                <div className="pointer-events-none absolute inset-x-8 bottom-7 border-b border-dashed border-[#d2d9d4]" />
+                <div className="pointer-events-none absolute inset-x-8 bottom-7 border-b border-dashed border-[var(--pm-hairline)]" />
               </div>
-              <div className="flex items-center justify-between text-xs text-[#58635b]">
+              <div className="flex items-center justify-between text-xs text-[var(--pm-ink-muted)]">
                 <span>Sign smoothly above the line</span>
                 <button
                   onClick={clearCanvas}
-                  className="inline-flex items-center gap-1 text-[#1f2328] hover:text-black"
+                  className="inline-flex items-center gap-1 text-[var(--pm-ink-body)] hover:text-[var(--pm-ink)]"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Clear
                 </button>
@@ -223,9 +223,9 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                 value={typedText}
                 onChange={(e) => setTypedText(e.target.value)}
                 placeholder="Type your name..."
-                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3.5 py-2 text-sm text-black outline-none focus:border-[#08872b]"
+                className="w-full rounded-[6px] border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-3.5 py-2 text-sm text-[var(--pm-ink)] outline-none focus:border-[#08872b]"
               />
-              <div className="flex h-36 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f9fbf9] px-4">
+              <div className="flex h-36 items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-white px-4">
                 <span
                   style={{ color: inkColor, fontFamily: '"Caveat", cursive' }}
                   className="text-5xl font-semibold select-none"
@@ -238,9 +238,9 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
           {tab === 'upload' && (
             <div className="space-y-3">
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-[6px] border border-dashed border-[#b6bfb8] bg-[#f2f5f3] p-6 hover:border-[#08872b]">
-                <Upload className="h-6 w-6 text-[#08872b] mb-2" />
-                <span className="text-xs text-[#1f2328]">Choose PNG or JPG signature image</span>
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--pm-hairline-strong)] bg-[var(--pm-surface-soft)] p-6 hover:border-[#08872b]">
+                <Upload className="h-6 w-6 text-[var(--pm-accent-text)] mb-2" />
+                <span className="text-xs text-[var(--pm-ink-body)]">Choose PNG or JPG signature image</span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
@@ -249,7 +249,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                 />
               </label>
               {uploadedUrl && (
-                <div className="flex h-28 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-white p-3">
+                <div className="flex h-28 items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-white p-3">
                   <img src={uploadedUrl} alt="Uploaded signature" className="max-h-full object-contain" />
                 </div>
               )}
@@ -257,10 +257,10 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-[#e4ebe6] bg-[#f2f5f3] px-5 py-3.5">
+        <div className="flex items-center justify-end gap-2.5 border-t border-[var(--pm-hairline-soft)] bg-[var(--pm-surface-soft)] px-5 py-3.5">
           <button
             onClick={onClose}
-            className="h-8 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3.5 text-xs font-medium text-black hover:bg-[#e4e7e5]"
+            className="h-8 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-3.5 text-xs font-medium text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
           >
             Cancel
           </button>

@@ -92,8 +92,8 @@ export const ExtractTextTool: React.FC<ExtractTextToolProps> = ({
     <div className="mx-auto max-w-5xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-black">Extract & Search PDF Text</h2>
-          <p className="mt-1 text-sm text-[#58635b]">
+          <h2 className="text-xl font-bold text-[var(--pm-ink)]">Extract & Search PDF Text</h2>
+          <p className="mt-1 text-sm text-[var(--pm-ink-muted)]">
             {pages.length} pages · {totalWords.toLocaleString()} words extracted client-side
           </p>
         </div>
@@ -101,10 +101,10 @@ export const ExtractTextTool: React.FC<ExtractTextToolProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => copyText(fullText, 'all')}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)]"
           >
             {copiedPage === 'all' ? (
-              <Check className="h-3.5 w-3.5 text-[#08872b]" />
+              <Check className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
             ) : (
               <Copy className="h-3.5 w-3.5" />
             )}
@@ -118,13 +118,13 @@ export const ExtractTextTool: React.FC<ExtractTextToolProps> = ({
           </button>
           <button
             onClick={() => exportFile('md')}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)]"
           >
             <Download className="h-3.5 w-3.5" /> .MD
           </button>
           <button
             onClick={() => exportFile('json')}
-            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] ring-1 ring-[var(--pm-hairline)] hover:bg-[var(--pm-control-hover)]"
           >
             <Download className="h-3.5 w-3.5" /> .JSON
           </button>
@@ -132,22 +132,22 @@ export const ExtractTextTool: React.FC<ExtractTextToolProps> = ({
       </div>
 
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#58635b]" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--pm-ink-muted)]" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search extracted text across all pages..."
-          className="w-full rounded-[6px] border border-[#d2d9d4] bg-[#f2f5f3] py-2.5 pl-10 pr-4 text-sm text-black outline-none focus:border-[#08872b]"
+          className="w-full rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] py-2.5 pl-10 pr-4 text-sm text-[var(--pm-ink)] outline-none focus:border-[#08872b]"
         />
       </div>
 
       {loading ? (
-        <div className="rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-10 text-center text-sm text-[#58635b]">
+        <div className="rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-10 text-center text-sm text-[var(--pm-ink-muted)]">
           Extracting text from PDF pages...
         </div>
       ) : filteredPages.length === 0 ? (
-        <div className="rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-10 text-center text-sm text-[#58635b]">
+        <div className="rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-10 text-center text-sm text-[var(--pm-ink-muted)]">
           {pages.length === 0
             ? 'No selectable text found (this PDF may be scanned images).'
             : 'No pages matched your search query.'}
@@ -157,29 +157,29 @@ export const ExtractTextTool: React.FC<ExtractTextToolProps> = ({
           {filteredPages.map((p) => (
             <div
               key={p.pageNumber}
-              className="rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-4"
+              className="rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-4"
             >
-              <div className="mb-2.5 flex items-center justify-between border-b border-[#d2d9d4] pb-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#1f2328]">
-                  <FileText className="h-3.5 w-3.5 text-[#08872b]" />
+              <div className="mb-2.5 flex items-center justify-between border-b border-[var(--pm-hairline)] pb-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--pm-ink-body)]">
+                  <FileText className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
                   Page {p.pageNumber}
-                  <span className="font-mono font-normal text-[#58635b]">
+                  <span className="font-mono font-normal text-[var(--pm-ink-muted)]">
                     ({p.wordCount} words)
                   </span>
                 </div>
                 <button
                   onClick={() => copyText(p.text, p.pageNumber)}
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)]"
                 >
                   {copiedPage === p.pageNumber ? (
-                    <Check className="h-3 w-3 text-[#08872b]" />
+                    <Check className="h-3 w-3 text-[var(--pm-accent-text)]" />
                   ) : (
                     <Copy className="h-3 w-3" />
                   )}
                   Copy
                 </button>
               </div>
-              <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#1f2328]">
+              <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[var(--pm-ink-body)]">
                 {p.text || '(No text on this page)'}
               </pre>
             </div>

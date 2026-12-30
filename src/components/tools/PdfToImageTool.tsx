@@ -82,16 +82,16 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold text-black">PDF to Images</h2>
-        <p className="mt-1 text-sm text-[#58635b]">
+        <h2 className="text-xl font-bold text-[var(--pm-ink)]">PDF to Images</h2>
+        <p className="mt-1 text-sm text-[var(--pm-ink-muted)]">
           Render PDF pages as crisp PNG, JPEG, or WebP images at up to 3x resolution and download individually or as a ZIP.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5 h-fit">
+        <div className="space-y-4 rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-5 h-fit">
           <div>
-            <label className="block text-xs text-[#58635b] mb-1.5">Image Format</label>
+            <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">Image Format</label>
             <div className="grid grid-cols-3 gap-2">
               {(['png', 'jpeg', 'webp'] as ImageExportFormat[]).map((fmt) => (
                 <button
@@ -100,8 +100,8 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
                   onClick={() => setOptions((o) => ({ ...o, format: fmt }))}
                   className={`rounded-[6px] border py-2 text-xs font-semibold uppercase transition ${
                     options.format === fmt
-                      ? 'border-[#08872b] bg-[#ebf9f4] text-[#0d6731]'
-                      : 'border-[#d2d9d4] bg-white text-[#58635b] hover:border-[#b6bfb8]'
+                      ? 'border-[#08872b] bg-[var(--pm-accent-wash)] text-[var(--pm-accent-deep-text)]'
+                      : 'border-[var(--pm-hairline)] bg-[var(--pm-canvas)] text-[var(--pm-ink-muted)] hover:border-[var(--pm-hairline-strong)]'
                   }`}
                 >
                   {fmt}
@@ -111,7 +111,7 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs text-[#58635b] mb-1.5">Resolution / DPI Scale</label>
+            <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">Resolution / DPI Scale</label>
             <div className="grid grid-cols-4 gap-1.5">
               {[
                 { scale: 1, label: '1x (72dpi)' },
@@ -125,8 +125,8 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
                   onClick={() => setOptions((o) => ({ ...o, scale: item.scale }))}
                   className={`rounded-lg border py-1.5 text-[11px] font-medium transition ${
                     options.scale === item.scale
-                      ? 'border-[#08872b] bg-[#ebf9f4] text-[#0d6731]'
-                      : 'border-[#d2d9d4] bg-white text-[#58635b] hover:border-[#b6bfb8]'
+                      ? 'border-[#08872b] bg-[var(--pm-accent-wash)] text-[var(--pm-accent-deep-text)]'
+                      : 'border-[var(--pm-hairline)] bg-[var(--pm-canvas)] text-[var(--pm-ink-muted)] hover:border-[var(--pm-hairline-strong)]'
                   }`}
                 >
                   {item.label}
@@ -138,8 +138,8 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
           {options.format !== 'png' && (
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#58635b]">Quality</span>
-                <span className="font-mono text-[#1f2328]">{Math.round(options.quality * 100)}%</span>
+                <span className="text-[var(--pm-ink-muted)]">Quality</span>
+                <span className="font-mono text-[var(--pm-ink-body)]">{Math.round(options.quality * 100)}%</span>
               </div>
               <input
                 type="range"
@@ -156,7 +156,7 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
           )}
 
           <div>
-            <label className="block text-xs text-[#58635b] mb-1.5">
+            <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">
               Pages to export (total: {activePdf.pageCount})
             </label>
             <input
@@ -164,12 +164,12 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
               value={options.pageRange}
               onChange={(e) => setOptions((o) => ({ ...o, pageRange: e.target.value }))}
               placeholder="all or 1-3, 5"
-              className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs font-mono text-black outline-none focus:border-[#08872b]"
+              className="w-full rounded-[6px] border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-3 py-2 text-xs font-mono text-[var(--pm-ink)] outline-none focus:border-[#08872b]"
             />
           </div>
 
           {error && (
-            <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
+            <div className="rounded-[6px] border border-[var(--pm-danger-border)] bg-[var(--pm-danger-bg)] p-3 text-xs text-[var(--pm-danger-text)]">
               {error}
             </div>
           )}
@@ -198,10 +198,10 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
 
         <div className="lg:col-span-2">
           {images.length === 0 ? (
-            <div className="flex h-72 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#d2d9d4] bg-[#f2f5f3] text-center p-6">
-              <ImageIcon className="h-10 w-10 text-[#58635b] mb-3" />
-              <p className="text-sm font-medium text-[#1f2328]">No rendered images yet</p>
-              <p className="mt-1 text-xs text-[#58635b]">
+            <div className="flex h-72 flex-col items-center justify-center rounded-[8px] border border-dashed border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] text-center p-6">
+              <ImageIcon className="h-10 w-10 text-[var(--pm-ink-muted)] mb-3" />
+              <p className="text-sm font-medium text-[var(--pm-ink-body)]">No rendered images yet</p>
+              <p className="mt-1 text-xs text-[var(--pm-ink-muted)]">
                 Choose your format and DPI scale, then click Convert Pages to Images.
               </p>
             </div>
@@ -210,9 +210,9 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
               {images.map((img) => (
                 <div
                   key={img.pageNumber}
-                  className="flex flex-col rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-3"
+                  className="flex flex-col rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-3"
                 >
-                  <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[#58635b]">
+                  <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[var(--pm-ink-muted)]">
                     <span>Page {img.pageNumber}</span>
                     <span>
                       {img.width}×{img.height}
@@ -225,13 +225,13 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
                       className="max-h-56 rounded object-contain shadow"
                     />
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-[#d2d9d4]">
-                    <span className="text-[11px] font-mono text-[#58635b]">
+                  <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-[var(--pm-hairline)]">
+                    <span className="text-[11px] font-mono text-[var(--pm-ink-muted)]">
                       {formatBytes(img.blob.size)}
                     </span>
                     <button
                       onClick={() => downloadBlob(img.blob, img.name)}
-                      className="inline-flex items-center gap-1 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-2.5 py-1 text-xs font-medium text-black hover:border-[#08872b] hover:bg-[#08872b] hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-2.5 py-1 text-xs font-medium text-[var(--pm-ink)] hover:border-[#08872b] hover:bg-[#08872b] hover:text-white"
                     >
                       <Download className="h-3 w-3" /> Save
                     </button>

@@ -118,8 +118,8 @@ export const CompressTool: React.FC<CompressToolProps> = ({
   return (
     <div className="mx-auto max-w-4xl space-y-5 p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold text-black">Compress & Optimize PDF</h2>
-        <p className="mt-1 text-sm text-[#58635b]">
+        <h2 className="text-xl font-bold text-[var(--pm-ink)]">Compress & Optimize PDF</h2>
+        <p className="mt-1 text-sm text-[var(--pm-ink-muted)]">
           Shrink PDF file size using lossless object-stream optimization or controllable DPI + JPEG compression.
         </p>
       </div>
@@ -136,33 +136,33 @@ export const CompressTool: React.FC<CompressToolProps> = ({
                 onClick={() => selectPreset(key)}
                 className={`w-full rounded-[8px] border p-4 text-left transition ${
                   active
-                    ? 'border-[#08872b] bg-[#ebf9f4] ring-1 ring-[#08872b]/30'
-                    : 'border-[#d2d9d4] bg-[#f9fbf9] hover:border-[#b6bfb8]'
+                    ? 'border-[#08872b] bg-[var(--pm-accent-wash)] ring-1 ring-[#08872b]/30'
+                    : 'border-[var(--pm-hairline)] bg-[var(--pm-surface-pill)] hover:border-[var(--pm-hairline-strong)]'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-black">{p.label}</span>
+                  <span className="text-sm font-semibold text-[var(--pm-ink)]">{p.label}</span>
                   {key === 'balanced' && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#ebf9f4] px-2 py-0.5 text-[10px] font-medium text-[#0d6731]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--pm-accent-wash)] px-2 py-0.5 text-[10px] font-medium text-[var(--pm-accent-deep-text)]">
                       <Sparkles className="h-3 w-3" /> Recommended
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-[#58635b]">{p.desc}</p>
+                <p className="mt-1 text-xs text-[var(--pm-ink-muted)]">{p.desc}</p>
               </button>
             );
           })}
         </div>
 
-        <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5 md:col-span-2 h-fit">
-          <h3 className="text-sm font-semibold text-black">Fine Tuning</h3>
+        <div className="space-y-4 rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-5 md:col-span-2 h-fit">
+          <h3 className="text-sm font-semibold text-[var(--pm-ink)]">Fine Tuning</h3>
 
           {options.preset !== 'lossless' && (
             <>
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-[#58635b]">Resolution Scale</span>
-                  <span className="font-mono text-[#1f2328]">{options.scale.toFixed(2)}x</span>
+                  <span className="text-[var(--pm-ink-muted)]">Resolution Scale</span>
+                  <span className="font-mono text-[var(--pm-ink-body)]">{options.scale.toFixed(2)}x</span>
                 </div>
                 <input
                   type="range"
@@ -179,8 +179,8 @@ export const CompressTool: React.FC<CompressToolProps> = ({
 
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-[#58635b]">JPEG Quality</span>
-                  <span className="font-mono text-[#1f2328]">{Math.round(options.quality * 100)}%</span>
+                  <span className="text-[var(--pm-ink-muted)]">JPEG Quality</span>
+                  <span className="font-mono text-[var(--pm-ink-body)]">{Math.round(options.quality * 100)}%</span>
                 </div>
                 <input
                   type="range"
@@ -195,7 +195,7 @@ export const CompressTool: React.FC<CompressToolProps> = ({
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-[#1f2328] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[var(--pm-ink-body)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={options.grayscale}
@@ -208,7 +208,7 @@ export const CompressTool: React.FC<CompressToolProps> = ({
             </>
           )}
 
-          <label className="flex items-center gap-2 text-xs text-[#1f2328] cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-[var(--pm-ink-body)] cursor-pointer">
             <input
               type="checkbox"
               checked={options.stripMetadata}
@@ -219,19 +219,19 @@ export const CompressTool: React.FC<CompressToolProps> = ({
             Strip embedded document metadata
           </label>
 
-          <div className="rounded-[6px] bg-white p-3 text-xs space-y-1">
+          <div className="rounded-[6px] bg-[var(--pm-canvas)] p-3 text-xs space-y-1">
             <div className="flex justify-between">
-              <span className="text-[#58635b]">Original Size</span>
-              <span className="font-mono text-[#1f2328]">{formatBytes(activePdf.size)}</span>
+              <span className="text-[var(--pm-ink-muted)]">Original Size</span>
+              <span className="font-mono text-[var(--pm-ink-body)]">{formatBytes(activePdf.size)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#58635b]">Page Count</span>
-              <span className="font-mono text-[#1f2328]">{activePdf.pageCount} pages</span>
+              <span className="text-[var(--pm-ink-muted)]">Page Count</span>
+              <span className="font-mono text-[var(--pm-ink-body)]">{activePdf.pageCount} pages</span>
             </div>
           </div>
 
           {error && (
-            <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
+            <div className="rounded-[6px] border border-[var(--pm-danger-border)] bg-[var(--pm-danger-bg)] p-3 text-xs text-[var(--pm-danger-text)]">
               {error}
             </div>
           )}
@@ -248,14 +248,14 @@ export const CompressTool: React.FC<CompressToolProps> = ({
           </button>
 
           {resultBytes && (
-            <div className="space-y-3 rounded-[6px] border border-[#08872b]/40 bg-[#ebf9f4] p-4">
+            <div className="space-y-3 rounded-[6px] border border-[#08872b]/40 bg-[var(--pm-accent-wash)] p-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-xs text-[#0d6731] font-medium">New Size</span>
-                <span className="text-base font-bold font-mono text-[#0d6731]">
+                <span className="text-xs text-[var(--pm-accent-deep-text)] font-medium">New Size</span>
+                <span className="text-base font-bold font-mono text-[var(--pm-accent-deep-text)]">
                   {formatBytes(resultBytes.length)}
                 </span>
               </div>
-              <p className="text-xs text-[#0d6731]">
+              <p className="text-xs text-[var(--pm-accent-deep-text)]">
                 {savedBytes >= 0
                   ? `Reduced by ${formatBytes(savedBytes)} (${savedPct}% smaller)`
                   : `Output is ${formatBytes(Math.abs(savedBytes))} larger (try High or Maximum preset for text-heavy PDFs)`}
@@ -279,7 +279,7 @@ export const CompressTool: React.FC<CompressToolProps> = ({
                       activePdf.name.replace(/\.pdf$/i, '') + '_compressed.pdf'
                     )
                   }
-                  className="flex items-center justify-center gap-1.5 rounded-lg bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] hover:bg-[#e4e7e5]"
+                  className="flex items-center justify-center gap-1.5 rounded-lg bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] hover:bg-[var(--pm-control-hover)]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" /> Use as Active PDF
                 </button>

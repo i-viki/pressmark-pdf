@@ -12,18 +12,22 @@ import {
   Image as ImageIcon,
   Lock,
   Minimize2,
+  Moon,
   PenTool,
   RotateCw,
   Scissors,
   ShieldCheck,
   Sparkles,
   Stamp,
+  Sun,
   Unlock,
 } from 'lucide-react';
 import type { LoadedPdf, ToolId } from '../../types/pdf';
 
 interface LandingPageProps {
   activePdf: LoadedPdf | null;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onEnterStudio: (toolId?: ToolId) => void;
   onUploadAndEnter: (files: File[], toolId?: ToolId) => void;
   onLoadSampleAndEnter: () => void;
@@ -150,18 +154,22 @@ const FAQS = [
   },
 ];
 
-const EyebrowLabel: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
+const EyebrowLabel: React.FC<{ text: string; forceDark?: boolean }> = ({ text, forceDark }) => (
   <div className="inline-flex items-center gap-1.5 font-mono text-[13px] font-medium uppercase tracking-[0.04em]">
-    <span className={dark ? 'text-[#f0f6fc]' : 'text-[#1f2328]'}>{text}</span>
+    <span className={forceDark ? 'text-[#f0f6fc]' : 'text-[var(--pm-ink-body)]'}>{text}</span>
     <span
       aria-hidden="true"
-      className={`inline-block h-[14px] w-[9px] ${dark ? 'bg-[#5fed83]' : 'bg-[#08872b]'}`}
+      className={`inline-block h-[14px] w-[9px] ${
+        forceDark ? 'bg-[#5fed83]' : 'bg-[var(--pm-accent-text)]'
+      }`}
     />
   </div>
 );
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   activePdf,
+  theme,
+  onToggleTheme,
   onEnterStudio,
   onUploadAndEnter,
   onLoadSampleAndEnter,
@@ -179,7 +187,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1f2328]">
+    <div className="min-h-screen bg-[var(--pm-canvas)] text-[var(--pm-ink-body)]">
       <input
         ref={fileInputRef}
         type="file"
@@ -192,12 +200,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         }}
       />
 
-      {/* Light Header (68px, hairline-soft bottom rule) */}
-      <header className="sticky top-0 z-40 h-[68px] border-b border-[#e4ebe6] bg-white/95 backdrop-blur-sm">
+      {/* Top Navigation (68px, hairline-soft bottom rule) */}
+      <header className="sticky top-0 z-40 h-[68px] border-b border-[var(--pm-hairline-soft)] bg-[var(--pm-canvas)]/95 backdrop-blur-sm">
         <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f2f5f3]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)]">
                 <svg viewBox="0 0 64 64" fill="none" className="h-5 w-5">
                   <path
                     d="M16 12C16 10.8954 16.8954 10 18 10H38L48 20V52C48 53.1046 47.1046 54 46 54H18C16.8954 54 16 53.1046 16 52V12Z"
@@ -214,36 +222,55 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <rect x="22" y="41" width="13" height="3" rx="1" fill="#58635B" />
                 </svg>
               </div>
-              <span className="text-[16px] font-medium tracking-tight text-black">Pressmark</span>
+              <span className="text-[16px] font-medium tracking-tight text-[var(--pm-ink)]">
+                Pressmark
+              </span>
             </div>
 
-            <nav className="hidden md:flex items-center gap-5 text-[14px] text-[#1f2328]">
-              <a href="#tools" className="hover:text-[#08872b] transition-colors">
+            <nav className="hidden md:flex items-center gap-5 text-[14px] text-[var(--pm-ink-body)]">
+              <a href="#tools" className="hover:text-[var(--pm-accent-text)] transition-colors">
                 All Tools
               </a>
-              <a href="#architecture" className="hover:text-[#08872b] transition-colors">
+              <a
+                href="#architecture"
+                className="hover:text-[var(--pm-accent-text)] transition-colors"
+              >
                 Engine
               </a>
-              <a href="#faq" className="hover:text-[#08872b] transition-colors">
+              <a href="#faq" className="hover:text-[var(--pm-accent-text)] transition-colors">
                 FAQ
               </a>
               <a
                 href="https://github.com/i-viki/pressmark-pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#0055d5] transition-colors"
+                className="inline-flex items-center gap-1 hover:text-[var(--pm-link)] transition-colors"
               >
-                GitHub <ExternalLink className="h-3 w-3 text-[#58635b]" />
+                GitHub <ExternalLink className="h-3 w-3 text-[var(--pm-ink-muted)]" />
               </a>
             </nav>
           </div>
 
           <div className="flex items-center gap-2">
             <button
-              onClick={onLoadSampleAndEnter}
-              className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-[14px] font-medium text-black transition hover:bg-[#e4e7e5]"
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] text-[var(--pm-ink)] transition hover:bg-[var(--pm-control-hover)]"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#08872b]" />
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4 text-[#5fed83]" />
+              ) : (
+                <Moon className="h-4 w-4 text-[#1f2328]" />
+              )}
+            </button>
+
+            <button
+              onClick={onLoadSampleAndEnter}
+              className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-3 text-[14px] font-medium text-[var(--pm-ink)] transition hover:bg-[var(--pm-control-hover)]"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
               Try Sample
             </button>
             <button
@@ -256,34 +283,34 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </header>
 
-      {/* Hairline-Framed Light Column (1280px) */}
-      <div className="mx-auto max-w-[1280px] border-x border-[#e4ebe6]">
+      {/* Hairline-Framed Main Column (1280px) */}
+      <div className="mx-auto max-w-[1280px] border-x border-[var(--pm-hairline-soft)]">
         {/* Hero Section */}
-        <section className="border-b border-[#e4ebe6] bg-white px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+        <section className="border-b border-[var(--pm-hairline-soft)] bg-[var(--pm-canvas)] px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div className="mx-auto max-w-4xl space-y-6">
             {/* Eyebrow Pill */}
             <button
               type="button"
               onClick={() => onEnterStudio('unlock')}
-              className="inline-flex h-[44px] items-center gap-2.5 rounded-full border border-[#e4ebe6] bg-[#f9fbf9] px-2 pr-2.5 text-left transition hover:border-[#b6bfb8]"
+              className="inline-flex h-[44px] items-center gap-2.5 rounded-full border border-[var(--pm-hairline-soft)] bg-[var(--pm-surface-pill)] px-2 pr-2.5 text-left transition hover:border-[var(--pm-hairline-strong)]"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ebf9f4] text-[#08872b]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--pm-accent-wash)] text-[var(--pm-accent-text)]">
                 <Lock className="h-3.5 w-3.5" />
               </span>
-              <span className="text-[13px] sm:text-[14px] text-black">
+              <span className="text-[13px] sm:text-[14px] text-[var(--pm-ink)]">
                 100% client-side PDF studio powered by QPDF 12.4 WASM
               </span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#e4ebe6] bg-white text-[#0055d5]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--pm-hairline-soft)] bg-[var(--pm-canvas)] text-[var(--pm-link)]">
                 <ChevronRight className="h-3.5 w-3.5" />
               </span>
             </button>
 
             {/* Display Hero Headline */}
-            <h1 className="text-[36px] font-[450] leading-[1.1] tracking-normal text-black sm:text-[48px] lg:text-[56px]">
+            <h1 className="text-[36px] font-[450] leading-[1.1] tracking-normal text-[var(--pm-ink)] sm:text-[48px] lg:text-[56px]">
               Edit, unlock, merge, and compress PDFs right in your browser
             </h1>
 
-            <p className="max-w-2xl text-[17px] leading-[1.5] text-[#58635b] sm:text-[18px]">
+            <p className="max-w-2xl text-[17px] leading-[1.5] text-[var(--pm-ink-muted)] sm:text-[18px]">
               Annotate pages, place signatures, strip permission locks losslessly, convert to crisp images, and export clean PDFs with zero server uploads.
             </p>
 
@@ -298,11 +325,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onDrop={handleDrop}
                 className={`flex flex-1 flex-col gap-2 rounded-[8px] border p-1 sm:flex-row sm:items-center sm:justify-between transition ${
                   dragging
-                    ? 'border-[#08872b] bg-[#ebf9f4]'
-                    : 'border-[#d2d9d4] bg-[#f0f0f0]'
+                    ? 'border-[#08872b] bg-[var(--pm-accent-wash)]'
+                    : 'border-[var(--pm-hairline)] bg-[var(--pm-control-fill)]'
                 }`}
               >
-                <span className="px-3 py-2 text-[14px] text-[#58635b]">
+                <span className="px-3 py-2 text-[14px] text-[var(--pm-ink-muted)]">
                   Drop a PDF anywhere here, or select a file locally
                 </span>
                 <button
@@ -318,9 +345,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={onLoadSampleAndEnter}
-                className="inline-flex h-[53px] shrink-0 items-center justify-center gap-2 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-5 text-[16px] font-medium text-black transition hover:bg-[#e4e7e5]"
+                className="inline-flex h-[53px] shrink-0 items-center justify-center gap-2 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-5 text-[16px] font-medium text-[var(--pm-ink)] transition hover:bg-[var(--pm-control-hover)]"
               >
-                <Sparkles className="h-4 w-4 text-[#08872b]" />
+                <Sparkles className="h-4 w-4 text-[var(--pm-accent-text)]" />
                 Try 3-page sample
               </button>
             </div>
@@ -332,30 +359,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="bg-[#0055d5]" />
           <div className="bg-[#08872b]" />
           <div className="bg-[#5fed83]" />
-          <div className="bg-[#deebf4]" />
+          <div className="bg-[var(--pm-info-wash)]" />
         </div>
 
         {/* Graph-Paper Product Tray Band */}
-        <section className="bg-graph-paper border-b border-[#e4ebe6] px-4 py-10 sm:px-10 sm:py-14 lg:px-16">
-          <div className="border border-[#d2d9d4] bg-white">
+        <section className="bg-graph-paper border-b border-[var(--pm-hairline-soft)] px-4 py-10 sm:px-10 sm:py-14 lg:px-16">
+          <div className="border border-[var(--pm-hairline)] bg-[var(--pm-canvas)]">
             {/* Tray Window Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4ebe6] bg-[#f9fbf9] px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--pm-hairline-soft)] bg-[var(--pm-surface-pill)] px-4 py-2.5">
               <div className="flex items-center gap-2.5">
-                <span className="h-3 w-1 bg-[#08872b]" />
-                <span className="font-mono text-[12px] font-medium text-[#1f2328]">
+                <span className="h-3 w-1 bg-[var(--pm-accent-text)]" />
+                <span className="font-mono text-[12px] font-medium text-[var(--pm-ink-body)]">
                   pressmark-workspace / quarterly-brief.pdf
                 </span>
               </div>
-              <span className="font-mono text-[11px] uppercase text-[#08872b]">
+              <span className="font-mono text-[11px] uppercase text-[var(--pm-accent-text)]">
                 LOCAL WORKER · 0 BYTES UPLOADED
               </span>
             </div>
 
             {/* Interactive Tray Grid */}
-            <div className="grid md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#e4ebe6]">
+            <div className="grid md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[var(--pm-hairline-soft)]">
               {/* Left Tool Rail Preview */}
-              <div className="md:col-span-3 bg-[#f2f5f3] p-4 space-y-1.5">
-                <p className="px-2 pb-1 font-mono text-[11px] font-medium uppercase text-[#58635b]">
+              <div className="md:col-span-3 bg-[var(--pm-surface-soft)] p-4 space-y-1.5">
+                <p className="px-2 pb-1 font-mono text-[11px] font-medium uppercase text-[var(--pm-ink-muted)]">
                   Tools
                 </p>
                 {[
@@ -371,17 +398,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     onClick={() => onEnterStudio(row.id)}
                     className={`flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] transition ${
                       row.active
-                        ? 'border border-[#08872b]/30 bg-[#ebf9f4] font-medium text-[#0d6731]'
-                        : 'text-[#1f2328] hover:bg-white'
+                        ? 'border border-[#08872b]/40 bg-[var(--pm-accent-wash)] font-medium text-[var(--pm-accent-deep-text)]'
+                        : 'text-[var(--pm-ink-body)] hover:bg-[var(--pm-canvas)]'
                     }`}
                   >
                     <span>{row.label}</span>
-                    <ChevronRight className="h-3.5 w-3.5 text-[#58635b]" />
+                    <ChevronRight className="h-3.5 w-3.5 text-[var(--pm-ink-muted)]" />
                   </button>
                 ))}
               </div>
 
-              {/* Center Document Canvas Preview */}
+              {/* Center Document Canvas Preview (Paper Sheet stays crisp white) */}
               <div className="md:col-span-6 bg-graph-paper p-6 flex items-center justify-center">
                 <div className="w-full max-w-sm border border-[#d2d9d4] border-l-4 border-l-[#08872b] bg-white p-5">
                   <div className="flex items-center justify-between">
@@ -422,22 +449,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
 
               {/* Right Telemetry Panel */}
-              <div className="md:col-span-3 bg-white p-5 flex flex-col justify-between gap-4">
+              <div className="md:col-span-3 bg-[var(--pm-canvas)] p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-4">
-                  <div className="border-b border-[#e4ebe6] pb-3">
-                    <p className="font-mono text-[11px] uppercase text-[#58635b]">
+                  <div className="border-b border-[var(--pm-hairline-soft)] pb-3">
+                    <p className="font-mono text-[11px] uppercase text-[var(--pm-ink-muted)]">
                       QPDF WASM Status
                     </p>
-                    <p className="mt-1 font-mono text-[14px] font-medium text-[#08872b]">
+                    <p className="mt-1 font-mono text-[14px] font-medium text-[var(--pm-accent-text)]">
                       AES-256 Decrypt Ready
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono text-[11px] uppercase text-[#58635b]">
+                    <p className="font-mono text-[11px] uppercase text-[var(--pm-ink-muted)]">
                       Sample Export Size
                     </p>
-                    <p className="mt-1 font-mono text-[22px] text-[#08872b]">4.77 KB</p>
-                    <p className="text-[12px] text-[#58635b]">
+                    <p className="mt-1 font-mono text-[22px] text-[var(--pm-accent-text)]">4.77 KB</p>
+                    <p className="text-[12px] text-[var(--pm-ink-muted)]">
                       Lossless object streams enabled
                     </p>
                   </div>
@@ -446,7 +473,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onLoadSampleAndEnter}
-                  className="inline-flex h-8 w-full items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-[13px] font-medium text-black hover:bg-[#e4e7e5]"
+                  className="inline-flex h-8 w-full items-center justify-center rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-3 text-[13px] font-medium text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
                 >
                   Open Sample PDF
                 </button>
@@ -456,7 +483,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </section>
 
         {/* Stat Strip (stat-cell style) */}
-        <section className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[#e4ebe6] border-b border-[#e4ebe6] bg-white">
+        <section className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[var(--pm-hairline-soft)] border-b border-[var(--pm-hairline-soft)] bg-[var(--pm-canvas)]">
           {[
             { value: '11 Tools', label: 'Integrated PDF workflows' },
             { value: '0 Bytes', label: 'Sent to external servers' },
@@ -464,10 +491,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             { value: '100% Free', label: 'No watermarks or accounts' },
           ].map((stat) => (
             <div key={stat.label} className="p-6">
-              <p className="font-mono text-[24px] sm:text-[28px] font-normal leading-tight text-[#08872b]">
+              <p className="font-mono text-[24px] sm:text-[28px] font-normal leading-tight text-[var(--pm-accent-text)]">
                 {stat.value}
               </p>
-              <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.02em] text-[#58635b]">
+              <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.02em] text-[var(--pm-ink-muted)]">
                 {stat.label}
               </p>
             </div>
@@ -475,24 +502,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </section>
 
         {/* All Tools Hairline Cell Grid */}
-        <section id="tools" className="bg-white">
-          <div className="border-b border-[#e4ebe6] px-5 py-12 sm:px-10 lg:px-16">
+        <section id="tools" className="bg-[var(--pm-canvas)]">
+          <div className="border-b border-[var(--pm-hairline-soft)] px-5 py-12 sm:px-10 lg:px-16">
             <EyebrowLabel text="TOOLS & WORKFLOWS" />
             <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-[28px] font-[440] leading-[1.2] text-black sm:text-[40px]">
+              <h2 className="text-[28px] font-[440] leading-[1.2] text-[var(--pm-ink)] sm:text-[40px]">
                 Every PDF tool in one hairline workspace
               </h2>
               <button
                 type="button"
                 onClick={() => onEnterStudio('editor')}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-[14px] font-medium text-black hover:bg-[#e4e7e5]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-3 text-[14px] font-medium text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
               >
                 Launch Studio
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-b border-[#e4ebe6]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-b border-[var(--pm-hairline-soft)]">
             {TOOL_SHOWCASE.map((item) => {
               const Icon = item.icon;
               return (
@@ -500,35 +527,35 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onEnterStudio(item.id)}
-                  className="group flex flex-col justify-between border-b border-r border-[#e4ebe6] bg-white p-7 sm:p-8 text-left transition hover:bg-[#f9fbf9]"
+                  className="group flex flex-col justify-between border-b border-r border-[var(--pm-hairline-soft)] bg-[var(--pm-canvas)] p-7 sm:p-8 text-left transition hover:bg-[var(--pm-surface-pill)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#ebf9f4] text-[#08872b]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[var(--pm-accent-wash)] text-[var(--pm-accent-text)]">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div className="flex items-center gap-2">
                         {item.badge && (
-                          <span className="rounded-[4px] bg-[#ebf9f4] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0d6731]">
+                          <span className="rounded-[4px] bg-[var(--pm-accent-wash)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--pm-accent-deep-text)]">
                             {item.badge}
                           </span>
                         )}
-                        <span className="font-mono text-[12px] uppercase text-[#58635b]">
+                        <span className="font-mono text-[12px] uppercase text-[var(--pm-ink-muted)]">
                           {item.category}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="mt-5 text-[22px] font-[480] leading-[1.35] text-black">
+                    <h3 className="mt-5 text-[22px] font-[480] leading-[1.35] text-[var(--pm-ink)]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-[15px] leading-[1.55] text-[#58635b]">
+                    <p className="mt-2 text-[15px] leading-[1.55] text-[var(--pm-ink-muted)]">
                       {item.description}
                     </p>
                   </div>
 
                   <div className="mt-6 flex items-center justify-between">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#b6bfb8] bg-white text-[#0055d5] transition group-hover:border-[#0055d5]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] text-[var(--pm-link)] transition group-hover:border-[var(--pm-link)]">
                       <ChevronRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -538,10 +565,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </section>
 
-        {/* Dark Architecture / Engine Band (matches DESIGN-github.md dark product theme) */}
+        {/* Pure-Black Architecture / Engine Band */}
         <section id="architecture" className="bg-black text-white">
           <div className="border-b border-[#191f1b] px-5 py-14 sm:px-10 lg:px-16">
-            <EyebrowLabel text="CLIENT-SIDE ARCHITECTURE" dark />
+            <EyebrowLabel text="CLIENT-SIDE ARCHITECTURE" forceDark />
             <h2 className="mt-3 max-w-3xl text-[28px] font-[450] leading-[1.2] text-white sm:text-[40px]">
               Engineering-grade PDF processing that never leaves your machine
             </h2>
@@ -604,10 +631,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </section>
 
         {/* FAQ Hairline Grid */}
-        <section id="faq" className="bg-white">
-          <div className="border-b border-[#e4ebe6] px-5 py-12 sm:px-10 lg:px-16">
+        <section id="faq" className="bg-[var(--pm-canvas)]">
+          <div className="border-b border-[var(--pm-hairline-soft)] px-5 py-12 sm:px-10 lg:px-16">
             <EyebrowLabel text="FAQ" />
-            <h2 className="mt-3 text-[28px] font-[440] text-black sm:text-[34px]">
+            <h2 className="mt-3 text-[28px] font-[440] text-[var(--pm-ink)] sm:text-[34px]">
               Frequently asked questions
             </h2>
           </div>
@@ -616,25 +643,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {FAQS.map((item) => (
               <div
                 key={item.q}
-                className="border-b border-r border-[#e4ebe6] p-7 sm:p-8 space-y-2"
+                className="border-b border-r border-[var(--pm-hairline-soft)] p-7 sm:p-8 space-y-2"
               >
-                <h3 className="text-[20px] font-[450] leading-[1.3] text-black">{item.q}</h3>
-                <p className="text-[15px] leading-[1.55] text-[#58635b]">{item.a}</p>
+                <h3 className="text-[20px] font-[450] leading-[1.3] text-[var(--pm-ink)]">
+                  {item.q}
+                </h3>
+                <p className="text-[15px] leading-[1.55] text-[var(--pm-ink-muted)]">{item.a}</p>
               </div>
             ))}
           </div>
         </section>
       </div>
 
-      {/* Light Footer with 2px Deep Green Top Rule */}
-      <footer className="border-t-2 border-[#0d6731] bg-[#f2f5f3] text-[#1f2328]">
-        <div className="mx-auto max-w-[1280px] border-x border-[#e4ebe6] px-5 py-10 sm:px-10">
+      {/* Footer with 2px Green Top Rule */}
+      <footer className="border-t-2 border-[var(--pm-footer-rule)] bg-[var(--pm-surface-soft)] text-[var(--pm-ink-body)]">
+        <div className="mx-auto max-w-[1280px] border-x border-[var(--pm-hairline-soft)] px-5 py-10 sm:px-10">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <p className="font-mono text-[13px] font-medium uppercase text-[#58635b]">
+              <p className="font-mono text-[13px] font-medium uppercase text-[var(--pm-ink-muted)]">
                 DEVELOPER
               </p>
-              <p className="text-[16px] font-medium text-black">
+              <p className="text-[16px] font-medium text-[var(--pm-ink)]">
                 Built by Jayavignesh
               </p>
             </div>
@@ -644,7 +673,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 href="https://jayavignesh.dev"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-white px-3 font-medium text-[#0055d5] hover:border-[#0055d5]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] px-3 font-medium text-[var(--pm-link)] hover:border-[var(--pm-link)]"
               >
                 <Globe className="h-3.5 w-3.5" />
                 jayavignesh.dev
@@ -653,7 +682,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 href="https://www.linkedin.com/in/jayavigneshj/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-white px-3 font-medium text-[#0055d5] hover:border-[#0055d5]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-canvas)] px-3 font-medium text-[var(--pm-link)] hover:border-[var(--pm-link)]"
               >
                 LinkedIn
               </a>
@@ -661,14 +690,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 href="https://github.com/i-viki/pressmark-pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 font-medium text-black hover:bg-[#e4e7e5]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-3 font-medium text-[var(--pm-ink)] hover:bg-[var(--pm-control-hover)]"
               >
-                GitHub <ExternalLink className="h-3 w-3 text-[#58635b]" />
+                GitHub <ExternalLink className="h-3 w-3 text-[var(--pm-ink-muted)]" />
               </a>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#d2d9d4] pt-6 font-mono text-[12px] text-[#58635b]">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--pm-hairline)] pt-6 font-mono text-[12px] text-[var(--pm-ink-muted)]">
             <span>Pressmark · Client-Side PDF Studio</span>
             <span>All processing runs locally in your browser</span>
           </div>

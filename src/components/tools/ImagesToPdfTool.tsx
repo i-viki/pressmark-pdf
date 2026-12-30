@@ -123,8 +123,8 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold text-black">Images to PDF</h2>
-        <p className="mt-1 text-sm text-[#58635b]">
+        <h2 className="text-xl font-bold text-[var(--pm-ink)]">Images to PDF</h2>
+        <p className="mt-1 text-sm text-[var(--pm-ink-muted)]">
           Combine PNG, JPEG, or WebP images into a clean multi-page PDF with configurable paper size, orientation, and margins.
         </p>
       </div>
@@ -144,35 +144,35 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
             {items.map((item, idx) => (
               <div
                 key={item.id}
-                className="flex flex-col rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-3"
+                className="flex flex-col rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-3"
               >
-                <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[#58635b]">
-                  <span className="rounded bg-[#f0f0f0] px-1.5 py-0.5 text-[#1f2328]">#{idx + 1}</span>
+                <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[var(--pm-ink-muted)]">
+                  <span className="rounded bg-[var(--pm-control-fill)] px-1.5 py-0.5 text-[var(--pm-ink-body)]">#{idx + 1}</span>
                   <span>
                     {item.width}×{item.height}
                   </span>
                 </div>
-                <div className="flex h-36 items-center justify-center overflow-hidden rounded-[6px] bg-white p-1.5">
+                <div className="flex h-36 items-center justify-center overflow-hidden rounded-[6px] bg-[var(--pm-canvas)] p-1.5">
                   <img
                     src={item.dataUrl}
                     alt={item.name}
                     className="max-h-full max-w-full rounded object-contain"
                   />
                 </div>
-                <p className="mt-2 truncate text-xs text-[#1f2328]">{item.name}</p>
-                <div className="mt-2 flex items-center justify-between border-t border-[#d2d9d4] pt-2">
+                <p className="mt-2 truncate text-xs text-[var(--pm-ink-body)]">{item.name}</p>
+                <div className="mt-2 flex items-center justify-between border-t border-[var(--pm-hairline)] pt-2">
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => move(idx, -1)}
                       disabled={idx === 0}
-                      className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black disabled:opacity-25"
+                      className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)] disabled:opacity-25"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={() => move(idx, 1)}
                       disabled={idx === items.length - 1}
-                      className="rounded p-1 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black disabled:opacity-25"
+                      className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-[var(--pm-control-fill)] hover:text-[var(--pm-ink)] disabled:opacity-25"
                     >
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
@@ -182,7 +182,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
                       setResultBytes(null);
                       setItems((p) => p.filter((x) => x.id !== item.id));
                     }}
-                    className="rounded p-1 text-[#58635b] hover:bg-rose-100 hover:text-rose-700"
+                    className="rounded p-1 text-[var(--pm-ink-muted)] hover:bg-rose-100 hover:text-[var(--pm-danger-text)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -191,11 +191,11 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
             ))}
           </div>
 
-          <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5 h-fit">
-            <h3 className="text-sm font-semibold text-black">Page Layout</h3>
+          <div className="space-y-4 rounded-[8px] border border-[var(--pm-hairline)] bg-[var(--pm-surface-soft)] p-5 h-fit">
+            <h3 className="text-sm font-semibold text-[var(--pm-ink)]">Page Layout</h3>
 
             <div>
-              <label className="block text-xs text-[#58635b] mb-1.5">Page Size</label>
+              <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">Page Size</label>
               <select
                 value={options.pageSize}
                 onChange={(e) =>
@@ -204,7 +204,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
                     pageSize: e.target.value as ImageToPdfOptions['pageSize'],
                   }))
                 }
-                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black"
+                className="w-full rounded-[6px] border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-3 py-2 text-xs text-[var(--pm-ink)]"
               >
                 <option value="a4">A4 (595 × 842 pt)</option>
                 <option value="letter">US Letter (612 × 792 pt)</option>
@@ -214,7 +214,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
 
             {options.pageSize !== 'auto' && (
               <div>
-                <label className="block text-xs text-[#58635b] mb-1.5">Orientation</label>
+                <label className="block text-xs text-[var(--pm-ink-muted)] mb-1.5">Orientation</label>
                 <select
                   value={options.orientation}
                   onChange={(e) =>
@@ -223,7 +223,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
                       orientation: e.target.value as ImageToPdfOptions['orientation'],
                     }))
                   }
-                  className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black"
+                  className="w-full rounded-[6px] border border-[var(--pm-hairline-strong)] bg-[var(--pm-canvas)] px-3 py-2 text-xs text-[var(--pm-ink)]"
                 >
                   <option value="auto">Auto (match each image)</option>
                   <option value="portrait">Portrait</option>
@@ -234,8 +234,8 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
 
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#58635b]">Page Margin</span>
-                <span className="font-mono text-[#1f2328]">{options.margin} pt</span>
+                <span className="text-[var(--pm-ink-muted)]">Page Margin</span>
+                <span className="font-mono text-[var(--pm-ink-body)]">{options.margin} pt</span>
               </div>
               <input
                 type="range"
@@ -251,7 +251,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
             </div>
 
             {error && (
-              <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
+              <div className="rounded-[6px] border border-[var(--pm-danger-border)] bg-[var(--pm-danger-bg)] p-3 text-xs text-[var(--pm-danger-text)]">
                 {error}
               </div>
             )}
@@ -266,8 +266,8 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
             </button>
 
             {resultBytes && (
-              <div className="space-y-2 rounded-[6px] border border-[#08872b]/40 bg-[#ebf9f4] p-3.5">
-                <p className="text-xs font-medium text-[#0d6731]">
+              <div className="space-y-2 rounded-[6px] border border-[#08872b]/40 bg-[var(--pm-accent-wash)] p-3.5">
+                <p className="text-xs font-medium text-[var(--pm-accent-deep-text)]">
                   PDF ready ({formatBytes(resultBytes.length)})
                 </p>
                 <button
@@ -278,7 +278,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
                 </button>
                 <button
                   onClick={() => onOpenResultInEditor(resultBytes, 'images-compiled.pdf')}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#f0f0f0] px-3 py-2 text-xs font-medium text-[#1f2328] hover:bg-[#e4e7e5]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--pm-control-fill)] px-3 py-2 text-xs font-medium text-[var(--pm-ink-body)] hover:bg-[var(--pm-control-hover)]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" /> Open in Visual Editor
                 </button>

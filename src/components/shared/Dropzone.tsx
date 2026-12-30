@@ -43,8 +43,8 @@ export const Dropzone: React.FC<DropzoneProps> = ({
       onClick={() => inputRef.current?.click()}
       className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-[8px] border border-dashed transition-colors ${
         dragging
-          ? 'border-[#08872b] bg-[#ebf9f4]'
-          : 'border-[#b6bfb8] bg-[#f2f5f3] hover:border-[#08872b] hover:bg-[#f9fbf9]'
+          ? 'border-[#08872b] bg-[var(--pm-accent-wash)]'
+          : 'border-[var(--pm-hairline-strong)] bg-[var(--pm-surface-soft)] hover:border-[#08872b] hover:bg-[var(--pm-surface-pill)]'
       } ${compact ? 'px-4 py-5' : 'px-6 py-12'}`}
     >
       <input
@@ -62,16 +62,16 @@ export const Dropzone: React.FC<DropzoneProps> = ({
         }}
       />
       <div
-        className={`flex items-center justify-center rounded-[12px] bg-[#ebf9f4] text-[#08872b] transition-transform group-hover:scale-105 ${
+        className={`flex items-center justify-center rounded-[12px] bg-[var(--pm-accent-wash)] text-[var(--pm-accent-text)] transition-transform group-hover:scale-105 ${
           compact ? 'h-10 w-10 mb-2.5' : 'h-12 w-12 mb-4'
         }`}
       >
         <FileUp className={compact ? 'h-5 w-5' : 'h-6 w-6'} />
       </div>
-      <p className={`font-medium text-black ${compact ? 'text-sm' : 'text-[18px]'}`}>
+      <p className={`font-medium text-[var(--pm-ink)] ${compact ? 'text-sm' : 'text-[18px]'}`}>
         {title}
       </p>
-      <p className={`mt-1 text-center text-[#58635b] max-w-md ${compact ? 'text-xs' : 'text-sm'}`}>
+      <p className={`mt-1 text-center text-[var(--pm-ink-muted)] max-w-md ${compact ? 'text-xs' : 'text-sm'}`}>
         {subtitle}
       </p>
 
@@ -82,9 +82,9 @@ export const Dropzone: React.FC<DropzoneProps> = ({
             e.stopPropagation();
             onLoadSample();
           }}
-          className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-xs font-medium text-black transition hover:bg-[#e4e7e5]"
+          className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[var(--pm-hairline)] bg-[var(--pm-control-fill)] px-3 text-xs font-medium text-[var(--pm-ink)] transition hover:bg-[var(--pm-control-hover)]"
         >
-          <Sparkles className="h-3.5 w-3.5 text-[#08872b]" />
+          <Sparkles className="h-3.5 w-3.5 text-[var(--pm-accent-text)]" />
           Load Interactive 3-Page Sample PDF
         </button>
       )}
