@@ -121,7 +121,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div>
         <h2 className="text-xl font-bold text-zinc-100">Images to PDF</h2>
         <p className="mt-1 text-sm text-zinc-400">

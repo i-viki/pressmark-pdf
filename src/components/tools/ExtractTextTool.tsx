@@ -51,7 +51,7 @@ export const ExtractTextTool: React.FC<ExtractTextToolProps> = ({
 
   if (!activePdf) {
     return (
-      <div className="mx-auto max-w-3xl p-6">
+      <div className="mx-auto max-w-3xl p-4 sm:p-6">
         <Dropzone
           title="Load a PDF to Extract & Search Text"
           onFiles={onUploadPdf}
@@ -89,7 +89,7 @@ export const ExtractTextTool: React.FC<ExtractTextToolProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 p-6">
+    <div className="mx-auto max-w-5xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-zinc-100">Extract & Search PDF Text</h2>

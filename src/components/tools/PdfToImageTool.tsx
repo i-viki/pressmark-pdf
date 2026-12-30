@@ -41,7 +41,7 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
 
   if (!activePdf) {
     return (
-      <div className="mx-auto max-w-3xl p-6">
+      <div className="mx-auto max-w-3xl p-4 sm:p-6">
         <Dropzone
           title="Load a PDF to Convert Pages to Images"
           onFiles={onUploadPdf}
@@ -80,7 +80,7 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div>
         <h2 className="text-xl font-bold text-zinc-100">PDF to Images</h2>
         <p className="mt-1 text-sm text-zinc-400">

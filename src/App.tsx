@@ -11,6 +11,7 @@ import {
   Home,
   Image as ImageIcon,
   Lock,
+  Menu,
   Minimize2,
   PenTool,
   RotateCw,
@@ -19,6 +20,7 @@ import {
   Sparkles,
   Stamp,
   Unlock,
+  X,
 } from 'lucide-react';
 import type { LoadedPdf, ToolId } from './types/pdf';
 import {
@@ -143,6 +145,7 @@ const NAV_SECTIONS: NavSection[] = [
 export function App() {
   const [view, setView] = useState<'landing' | 'studio'>('landing');
   const [activeTool, setActiveTool] = useState<ToolId>('editor');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activePdf, setActivePdf] = useState<LoadedPdf | null>(null);
   const [pdfJsDoc, setPdfJsDoc] = useState<PDFDocumentProxy | null>(null);
   const [loadingPdf, setLoadingPdf] = useState(false);
@@ -247,7 +250,7 @@ export function App() {
   }
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-zinc-950 text-zinc-100">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-100">
       <input
         ref={fileInputRef}
         type="file"
@@ -261,15 +264,23 @@ export function App() {
       />
 
       {/* Top Studio Header */}
-      <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-zinc-800 bg-zinc-950 px-4">
-        <div className="flex items-center gap-3">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-950 px-3 sm:px-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(true)}
+            aria-label="Open tool menu"
+            className="inline-flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-zinc-200 ring-1 ring-zinc-800 hover:bg-zinc-800"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
           <button
             type="button"
             onClick={() => setView('landing')}
             title="Back to Pressmark Home"
-            className="flex items-center gap-3 rounded-xl pr-2 text-left transition hover:opacity-90"
+            className="flex items-center gap-2.5 sm:gap-3 rounded-xl pr-1 text-left transition hover:opacity-90 min-w-0"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 ring-1 ring-zinc-800">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-900 ring-1 ring-zinc-800">
               <svg viewBox="0 0 64 64" fill="none" className="h-6 w-6">
                 <path
                   d="M16 12C16 10.8954 16.8954 10 18 10H38L48 20V52C48 53.1046 47.1046 54 46 54H18C16.8954 54 16 53.1046 16 52V12Z"
@@ -284,9 +295,9 @@ export function App() {
                 <rect x="22" y="41" width="13" height="3" rx="1.5" fill="#71717A" />
               </svg>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight text-zinc-100">Pressmark</h1>
+                <h1 className="truncate text-sm font-bold tracking-tight text-zinc-100">Pressmark</h1>
                 <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400 ring-1 ring-emerald-500/20">
                   <Lock className="h-2.5 w-2.5" /> 100% Client-Side
                 </span>
@@ -304,7 +315,7 @@ export function App() {
           </button>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {activePdf && (
             <div className="hidden md:flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/90 px-3 py-1.5 text-xs">
               <FileText className="h-3.5 w-3.5 text-orange-400" />
@@ -318,7 +329,8 @@ export function App() {
           {!activePdf && (
             <button
               onClick={handleLoadSample}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800"
+              title="Load Sample PDF"
             >
               <Sparkles className="h-3.5 w-3.5 text-amber-400" />
               <span className="hidden sm:inline">Sample PDF</span>
@@ -327,16 +339,16 @@ export function App() {
 
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-800 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700"
           >
             <FileUp className="h-3.5 w-3.5 text-orange-400" />
-            <span>{activePdf ? 'Open PDF' : 'Upload PDF'}</span>
+            <span>{activePdf ? 'Open' : 'Upload'}</span>
           </button>
 
           {activePdf && (
             <button
               onClick={() => downloadPdfBytes(activePdf.bytes, activePdf.name)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-500"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-500"
               title="Download active PDF"
             >
               <Download className="h-3.5 w-3.5" />
@@ -345,6 +357,127 @@ export function App() {
           )}
         </div>
       </header>
+
+      {/* Mobile Horizontal Tool Switcher Bar */}
+      <nav
+        aria-label="PDF Tools"
+        className="flex md:hidden shrink-0 items-center gap-1.5 overflow-x-auto border-b border-zinc-800 bg-zinc-950 px-3 py-2"
+      >
+        {NAV_SECTIONS.flatMap((s) => s.items).map((item) => {
+          const Icon = item.icon;
+          const active = activeTool === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActiveTool(item.id)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                active
+                  ? 'bg-orange-600 text-white shadow'
+                  : 'bg-zinc-900 text-zinc-300 ring-1 ring-zinc-800'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Mobile Slide-Over Navigation Drawer */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <div className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col justify-between overflow-y-auto border-r border-zinc-800 bg-zinc-950 p-4 shadow-2xl">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <span className="text-sm font-bold text-zinc-100">Pressmark Tools</span>
+                <button
+                  onClick={() => setMobileNavOpen(false)}
+                  aria-label="Close tool menu"
+                  className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <button
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  setView('landing');
+                }}
+                className="flex w-full items-center gap-2.5 rounded-xl bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 ring-1 ring-zinc-800"
+              >
+                <Home className="h-4 w-4 text-orange-400" />
+                Back to Home Page
+              </button>
+
+              {NAV_SECTIONS.map((section) => (
+                <div key={section.title} className="space-y-1">
+                  <p className="px-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                    {section.title}
+                  </p>
+                  {section.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = activeTool === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => {
+                          setActiveTool(item.id);
+                          setMobileNavOpen(false);
+                        }}
+                        className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition ${
+                          active
+                            ? 'bg-orange-600/15 text-orange-300 ring-1 ring-orange-500/40'
+                            : 'text-zinc-300 hover:bg-zinc-900'
+                        }`}
+                      >
+                        <Icon
+                          className={`h-4 w-4 shrink-0 ${
+                            active ? 'text-orange-400' : 'text-zinc-400'
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold leading-tight">{item.label}</p>
+                          <p className="truncate text-[10px] text-zinc-500">{item.shortDesc}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 border-t border-zinc-800 pt-3 space-y-2">
+              <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+                Developer · Jayavignesh
+              </p>
+              <div className="flex gap-2">
+                <a
+                  href="https://jayavignesh.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-2.5 py-2 text-xs text-zinc-200 ring-1 ring-zinc-800"
+                >
+                  <Globe className="h-3.5 w-3.5 text-orange-400" />
+                  Website
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/jayavigneshj/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-2.5 py-2 text-xs text-zinc-200 ring-1 ring-zinc-800"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {loadError && (
         <div className="flex items-center justify-between border-b border-rose-500/30 bg-rose-500/10 px-4 py-2 text-xs text-rose-300">
@@ -357,8 +490,8 @@ export function App() {
 
       {/* Main Studio Body */}
       <div className="flex flex-1 overflow-hidden">
-        {/* Left Navigation Sidebar */}
-        <aside className="flex w-16 md:w-56 shrink-0 flex-col justify-between overflow-y-auto border-r border-zinc-800 bg-zinc-950/95 p-2 md:p-3">
+        {/* Desktop Left Navigation Sidebar */}
+        <aside className="hidden md:flex w-56 shrink-0 flex-col justify-between overflow-y-auto border-r border-zinc-800 bg-zinc-950/95 p-3">
           <div className="space-y-5">
             {NAV_SECTIONS.map((section) => (
               <div key={section.title} className="space-y-1">

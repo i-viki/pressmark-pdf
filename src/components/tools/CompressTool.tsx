@@ -71,7 +71,7 @@ export const CompressTool: React.FC<CompressToolProps> = ({
 
   if (!activePdf) {
     return (
-      <div className="mx-auto max-w-3xl p-6">
+      <div className="mx-auto max-w-3xl p-4 sm:p-6">
         <Dropzone
           title="Load a PDF to Compress & Optimize"
           onFiles={onUploadPdf}
@@ -116,7 +116,7 @@ export const CompressTool: React.FC<CompressToolProps> = ({
       : 0;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-6">
+    <div className="mx-auto max-w-4xl space-y-5 p-4 sm:p-6">
       <div>
         <h2 className="text-xl font-bold text-zinc-100">Compress & Optimize PDF</h2>
         <p className="mt-1 text-sm text-zinc-400">

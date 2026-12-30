@@ -3,6 +3,8 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import {
   ArrowUpRight,
   Bold,
+  ChevronLeft,
+  ChevronRight,
   Circle,
   Copy,
   Download,
@@ -11,6 +13,7 @@ import {
   Highlighter,
   ImagePlus,
   Italic,
+  Maximize2,
   Minus,
   MousePointer2,
   Pen,
@@ -81,7 +84,11 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
     activePdf ? createPagePlan(activePdf.pageCount) : []
   );
   const [selectedPageIdx, setSelectedPageIdx] = useState(0);
-  const [zoom, setZoom] = useState(1.15);
+  const [zoom, setZoom] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768
+      ? Math.max(0.45, Math.min(1.05, +((window.innerWidth - 28) / 595).toFixed(2)))
+      : 1.15
+  );
 
   const [tool, setTool] = useState<EditorToolMode>('select');
   const [strokeColor, setStrokeColor] = useState('#ef4444');
@@ -105,6 +112,14 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
   const [toast, setToast] = useState<string | null>(null);
 
   const imageInputRef = useRef<HTMLInputElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+
+  const fitToWidth = useCallback(() => {
+    const containerW = viewportRef.current?.clientWidth ?? (typeof window !== 'undefined' ? window.innerWidth : 700);
+    const pad = typeof window !== 'undefined' && window.innerWidth < 640 ? 24 : 64;
+    const fitted = Math.max(0.45, Math.min(1.4, +((containerW - pad) / 595).toFixed(2)));
+    setZoom(fitted);
+  }, []);
 
   useEffect(() => {
     if (activePdf) {
@@ -375,8 +390,8 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
       />
 
       {/* Top Editor Tool Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/90 px-4 py-2">
-        <div className="flex flex-wrap items-center gap-1">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 border-b border-zinc-800 bg-zinc-900/90 px-3 sm:px-4 py-2">
+        <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
           {toolButtons.map((btn) => {
             const Icon = btn.icon;
             const active = tool === btn.id;
@@ -389,20 +404,20 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
                   setEditingTextId(null);
                 }}
                 title={btn.label}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 sm:py-1.5 text-xs font-medium transition ${
                   active
                     ? 'bg-orange-600 text-white shadow'
                     : 'text-zinc-300 hover:bg-zinc-800 hover:text-white'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
-                <span className="hidden xl:inline">{btn.label}</span>
+                <span className="sm:hidden xl:inline">{btn.label}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2">
           <div className="flex items-center rounded-lg bg-zinc-950 p-0.5 ring-1 ring-zinc-800">
             <button
               onClick={undo}
@@ -424,13 +439,13 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
 
           <div className="flex items-center rounded-lg bg-zinc-950 px-1 py-0.5 ring-1 ring-zinc-800">
             <button
-              onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.15).toFixed(2)))}
+              onClick={() => setZoom((z) => Math.max(0.4, +(z - 0.15).toFixed(2)))}
               className="rounded p-1 text-zinc-300 hover:bg-zinc-800"
               title="Zoom out"
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
-            <span className="w-12 text-center font-mono text-[11px] text-zinc-300">
+            <span className="w-11 text-center font-mono text-[11px] text-zinc-300">
               {Math.round(zoom * 100)}%
             </span>
             <button
@@ -440,24 +455,33 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
+            <button
+              onClick={fitToWidth}
+              className="ml-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+              title="Fit page width"
+            >
+              <Maximize2 className="h-3 w-3" />
+            </button>
           </div>
 
-          <button
-            onClick={() => handleExportOrApply(true)}
-            disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700 disabled:opacity-50"
-          >
-            <Save className="h-3.5 w-3.5 text-orange-400" />
-            Apply
-          </button>
-          <button
-            onClick={() => handleExportOrApply(false)}
-            disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow hover:bg-orange-500 disabled:opacity-50"
-          >
-            <Download className="h-3.5 w-3.5" />
-            {saving ? 'Saving...' : 'Export PDF'}
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => handleExportOrApply(true)}
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700 disabled:opacity-50"
+            >
+              <Save className="h-3.5 w-3.5 text-orange-400" />
+              Apply
+            </button>
+            <button
+              onClick={() => handleExportOrApply(false)}
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-white shadow hover:bg-orange-500 disabled:opacity-50"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {saving ? 'Saving...' : 'Export'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -598,11 +622,39 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
           )}
         </div>
 
-        {/* Active Page Quick Actions */}
-        <div className="flex items-center gap-1">
-          <span className="mr-1 text-zinc-500 font-mono">
-            Page {selectedPageIdx + 1}/{pagePlan.length}
-          </span>
+        {/* Active Page Quick Actions & Mobile Page Switcher */}
+        <div className="flex flex-wrap items-center gap-1">
+          <div className="flex items-center rounded-lg bg-zinc-900 p-0.5 ring-1 ring-zinc-800 mr-1">
+            <button
+              onClick={() => {
+                setSelectedPageIdx((i) => Math.max(0, i - 1));
+                setSelectedAnnId(null);
+                setEditingTextId(null);
+              }}
+              disabled={selectedPageIdx <= 0}
+              className="rounded p-1 text-zinc-300 hover:bg-zinc-800 disabled:opacity-30"
+              title="Previous page"
+              aria-label="Previous page"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+            <span className="px-1.5 text-zinc-300 font-mono text-[11px]">
+              Pg {selectedPageIdx + 1}/{pagePlan.length}
+            </span>
+            <button
+              onClick={() => {
+                setSelectedPageIdx((i) => Math.min(pagePlan.length - 1, i + 1));
+                setSelectedAnnId(null);
+                setEditingTextId(null);
+              }}
+              disabled={selectedPageIdx >= pagePlan.length - 1}
+              className="rounded p-1 text-zinc-300 hover:bg-zinc-800 disabled:opacity-30"
+              title="Next page"
+              aria-label="Next page"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
           <button
             onClick={() => rotateCurrentPage(-90)}
             className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
@@ -695,7 +747,7 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
         </aside>
 
         {/* Central Canvas Viewport */}
-        <div className="relative flex-1 overflow-auto bg-zinc-900/60 p-6 md:p-10">
+        <div ref={viewportRef} className="relative flex-1 overflow-auto bg-zinc-900/60 p-3 sm:p-6 md:p-10">
           <div className="flex min-h-full items-start justify-center">
             {currentPage && (
               <EditorPageStage
@@ -743,7 +795,7 @@ export const PdfVisualEditor: React.FC<PdfVisualEditorProps> = ({
           </div>
 
           {toast && (
-            <div className="fixed bottom-5 right-5 z-40 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-xs font-medium text-zinc-100 shadow-2xl">
+            <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 z-40 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-center sm:text-left text-xs font-medium text-zinc-100 shadow-2xl">
               {toast}
             </div>
           )}
@@ -1039,7 +1091,9 @@ const EditorPageStage: React.FC<EditorPageStageProps> = ({
       onPointerDown={handleStagePointerDown}
       onPointerMove={handleStagePointerMove}
       onPointerUp={handleStagePointerUp}
-      className={`relative select-none shadow-2xl ring-1 ring-black/40 ${cursorClass}`}
+      className={`relative select-none shadow-2xl ring-1 ring-black/40 ${
+        tool !== 'select' ? 'touch-none' : ''
+      } ${cursorClass}`}
       style={{ width: dims.width, height: dims.height }}
     >
       <PdfPageCanvas
@@ -1262,7 +1316,7 @@ const EditorPageStage: React.FC<EditorPageStageProps> = ({
               height: Math.max(20, height),
             }}
             className={`absolute ${
-              tool === 'select' ? 'pointer-events-auto cursor-move' : 'pointer-events-none'
+              tool === 'select' ? 'pointer-events-auto cursor-move touch-none' : 'pointer-events-none'
             } ${
               isSelected
                 ? 'ring-2 ring-orange-500 ring-offset-1 ring-offset-transparent'
@@ -1373,7 +1427,7 @@ const EditorPageStage: React.FC<EditorPageStageProps> = ({
                       origH: ann.height,
                     };
                   }}
-                  className="absolute -bottom-1.5 -right-1.5 h-3.5 w-3.5 cursor-nwse-resize rounded-sm border border-white bg-orange-600 shadow"
+                  className="absolute -bottom-2 -right-2 sm:-bottom-1.5 sm:-right-1.5 h-5 w-5 sm:h-3.5 sm:w-3.5 cursor-nwse-resize touch-none rounded-sm border border-white bg-orange-600 shadow"
                 />
               )}
           </div>

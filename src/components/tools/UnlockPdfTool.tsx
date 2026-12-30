@@ -166,7 +166,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
     : 'locked.pdf';
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-6">
+    <div className="mx-auto max-w-4xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-zinc-100">

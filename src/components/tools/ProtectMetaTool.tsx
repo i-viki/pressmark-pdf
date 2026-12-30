@@ -52,7 +52,7 @@ export const ProtectMetaTool: React.FC<ProtectMetaToolProps> = ({
 
   if (!activePdf) {
     return (
-      <div className="mx-auto max-w-3xl p-6">
+      <div className="mx-auto max-w-3xl p-4 sm:p-6">
         <Dropzone
           title="Load a PDF to Edit Metadata, Flatten Forms, or Crop Pages"
           onFiles={onUploadPdf}
@@ -107,7 +107,7 @@ export const ProtectMetaTool: React.FC<ProtectMetaToolProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-6">
+    <div className="mx-auto max-w-5xl space-y-5 p-4 sm:p-6">
       <div>
         <h2 className="text-xl font-bold text-zinc-100">Metadata, Form Flattening & Page Crop</h2>
         <p className="mt-1 text-sm text-zinc-400">

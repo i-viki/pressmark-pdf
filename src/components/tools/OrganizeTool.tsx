@@ -59,7 +59,7 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
 
   if (!activePdf) {
     return (
-      <div className="mx-auto max-w-3xl p-6">
+      <div className="mx-auto max-w-3xl p-4 sm:p-6">
         <Dropzone
           title="Load a PDF to Rotate, Reorder & Organize Pages"
           onFiles={onUploadPdf}
@@ -156,7 +156,7 @@ export const OrganizeTool: React.FC<OrganizeToolProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 p-6">
+    <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-zinc-100">Organize, Rotate & Reorder Pages</h2>
