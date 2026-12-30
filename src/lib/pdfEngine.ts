@@ -410,64 +410,6 @@ export async function createSamplePdf(): Promise<Uint8Array> {
 }
 
 /**
- * Scales and centers selected PDF pages onto a target standard or custom page size.
- */
-export async function resizePdfPages(
-  bytes: Uint8Array,
-  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
-  customDims?: { widthPt: number; heightPt: number },
-  pageRange: string = 'all'
-): Promise<Uint8Array> {
-  const SIZES = {
-    a4: { width: 595.28, height: 841.89 },
-    letter: { width: 612, height: 792 },
-    legal: { width: 612, height: 1008 },
-    tabloid: { width: 792, height: 1224 },
-  };
-
-  const target =
-    preset === 'custom'
-      ? {
-          width: Math.max(72, customDims?.widthPt ?? 595.28),
-          height: Math.max(72, customDims?.heightPt ?? 841.89),
-        }
-      : SIZES[preset];
-
-  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const outDoc = await PDFDocument.create();
-  const total = srcDoc.getPageCount();
-  const targetSet = new Set(parsePageRanges(pageRange, total));
-
-  for (let i = 0; i < total; i++) {
-    if (!targetSet.has(i)) {
-      const [copied] = await outDoc.copyPages(srcDoc, [i]);
-      outDoc.addPage(copied);
-      continue;
-    }
-
-    const srcPage = srcDoc.getPage(i);
-    const { width: srcW, height: srcH } = srcPage.getSize();
-    const isLandscape = srcW > srcH;
-    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
-    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
-
-    const embedded = await outDoc.embedPage(srcPage);
-    const outPage = outDoc.addPage([outW, outH]);
-    const scale = Math.min(outW / srcW, outH / srcH);
-    const drawW = srcW * scale;
-    const drawH = srcH * scale;
-    outPage.drawPage(embedded, {
-      x: (outW - drawW) / 2,
-      y: (outH - drawH) / 2,
-      width: drawW,
-      height: drawH,
-    });
-  }
-
-  return outDoc.save({ useObjectStreams: true });
-}
-
-/**
  * Merges multiple PDF files, supporting per-file page ranges and optional blank separator pages.
  */
 export async function mergePdfs(
@@ -787,64 +729,6 @@ export async function imagesToPdf(
 }
 
 /**
- * Scales and centers selected PDF pages onto a target standard or custom page size.
- */
-export async function resizePdfPages(
-  bytes: Uint8Array,
-  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
-  customDims?: { widthPt: number; heightPt: number },
-  pageRange: string = 'all'
-): Promise<Uint8Array> {
-  const SIZES = {
-    a4: { width: 595.28, height: 841.89 },
-    letter: { width: 612, height: 792 },
-    legal: { width: 612, height: 1008 },
-    tabloid: { width: 792, height: 1224 },
-  };
-
-  const target =
-    preset === 'custom'
-      ? {
-          width: Math.max(72, customDims?.widthPt ?? 595.28),
-          height: Math.max(72, customDims?.heightPt ?? 841.89),
-        }
-      : SIZES[preset];
-
-  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const outDoc = await PDFDocument.create();
-  const total = srcDoc.getPageCount();
-  const targetSet = new Set(parsePageRanges(pageRange, total));
-
-  for (let i = 0; i < total; i++) {
-    if (!targetSet.has(i)) {
-      const [copied] = await outDoc.copyPages(srcDoc, [i]);
-      outDoc.addPage(copied);
-      continue;
-    }
-
-    const srcPage = srcDoc.getPage(i);
-    const { width: srcW, height: srcH } = srcPage.getSize();
-    const isLandscape = srcW > srcH;
-    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
-    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
-
-    const embedded = await outDoc.embedPage(srcPage);
-    const outPage = outDoc.addPage([outW, outH]);
-    const scale = Math.min(outW / srcW, outH / srcH);
-    const drawW = srcW * scale;
-    const drawH = srcH * scale;
-    outPage.drawPage(embedded, {
-      x: (outW - drawW) / 2,
-      y: (outH - drawH) / 2,
-      width: drawW,
-      height: drawH,
-    });
-  }
-
-  return outDoc.save({ useObjectStreams: true });
-}
-
-/**
  * Maps visual normalized coordinates (nx, ny in 0..1 from top-left) onto unrotated PDF page coordinates.
  */
 export function visualToPdfPoint(
@@ -1001,64 +885,6 @@ export async function applyWatermarkAndNumbers(
 }
 
 /**
- * Scales and centers selected PDF pages onto a target standard or custom page size.
- */
-export async function resizePdfPages(
-  bytes: Uint8Array,
-  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
-  customDims?: { widthPt: number; heightPt: number },
-  pageRange: string = 'all'
-): Promise<Uint8Array> {
-  const SIZES = {
-    a4: { width: 595.28, height: 841.89 },
-    letter: { width: 612, height: 792 },
-    legal: { width: 612, height: 1008 },
-    tabloid: { width: 792, height: 1224 },
-  };
-
-  const target =
-    preset === 'custom'
-      ? {
-          width: Math.max(72, customDims?.widthPt ?? 595.28),
-          height: Math.max(72, customDims?.heightPt ?? 841.89),
-        }
-      : SIZES[preset];
-
-  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const outDoc = await PDFDocument.create();
-  const total = srcDoc.getPageCount();
-  const targetSet = new Set(parsePageRanges(pageRange, total));
-
-  for (let i = 0; i < total; i++) {
-    if (!targetSet.has(i)) {
-      const [copied] = await outDoc.copyPages(srcDoc, [i]);
-      outDoc.addPage(copied);
-      continue;
-    }
-
-    const srcPage = srcDoc.getPage(i);
-    const { width: srcW, height: srcH } = srcPage.getSize();
-    const isLandscape = srcW > srcH;
-    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
-    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
-
-    const embedded = await outDoc.embedPage(srcPage);
-    const outPage = outDoc.addPage([outW, outH]);
-    const scale = Math.min(outW / srcW, outH / srcH);
-    const drawW = srcW * scale;
-    const drawH = srcH * scale;
-    outPage.drawPage(embedded, {
-      x: (outW - drawW) / 2,
-      y: (outH - drawH) / 2,
-      width: drawW,
-      height: drawH,
-    });
-  }
-
-  return outDoc.save({ useObjectStreams: true });
-}
-
-/**
  * Updates or strips PDF metadata and optionally flattens AcroForm fields.
  */
 export async function updateMetadataAndFlatten(
@@ -1117,64 +943,6 @@ export async function updateMetadataAndFlatten(
 }
 
 /**
- * Scales and centers selected PDF pages onto a target standard or custom page size.
- */
-export async function resizePdfPages(
-  bytes: Uint8Array,
-  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
-  customDims?: { widthPt: number; heightPt: number },
-  pageRange: string = 'all'
-): Promise<Uint8Array> {
-  const SIZES = {
-    a4: { width: 595.28, height: 841.89 },
-    letter: { width: 612, height: 792 },
-    legal: { width: 612, height: 1008 },
-    tabloid: { width: 792, height: 1224 },
-  };
-
-  const target =
-    preset === 'custom'
-      ? {
-          width: Math.max(72, customDims?.widthPt ?? 595.28),
-          height: Math.max(72, customDims?.heightPt ?? 841.89),
-        }
-      : SIZES[preset];
-
-  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const outDoc = await PDFDocument.create();
-  const total = srcDoc.getPageCount();
-  const targetSet = new Set(parsePageRanges(pageRange, total));
-
-  for (let i = 0; i < total; i++) {
-    if (!targetSet.has(i)) {
-      const [copied] = await outDoc.copyPages(srcDoc, [i]);
-      outDoc.addPage(copied);
-      continue;
-    }
-
-    const srcPage = srcDoc.getPage(i);
-    const { width: srcW, height: srcH } = srcPage.getSize();
-    const isLandscape = srcW > srcH;
-    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
-    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
-
-    const embedded = await outDoc.embedPage(srcPage);
-    const outPage = outDoc.addPage([outW, outH]);
-    const scale = Math.min(outW / srcW, outH / srcH);
-    const drawW = srcW * scale;
-    const drawH = srcH * scale;
-    outPage.drawPage(embedded, {
-      x: (outW - drawW) / 2,
-      y: (outH - drawH) / 2,
-      width: drawW,
-      height: drawH,
-    });
-  }
-
-  return outDoc.save({ useObjectStreams: true });
-}
-
-/**
  * Crops PDF pages using normalized inset margins (0..0.4 from each visual edge).
  */
 export async function cropPdfPages(
@@ -1203,64 +971,6 @@ export async function cropPdfPages(
   }
 
   return doc.save({ useObjectStreams: true });
-}
-
-/**
- * Scales and centers selected PDF pages onto a target standard or custom page size.
- */
-export async function resizePdfPages(
-  bytes: Uint8Array,
-  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
-  customDims?: { widthPt: number; heightPt: number },
-  pageRange: string = 'all'
-): Promise<Uint8Array> {
-  const SIZES = {
-    a4: { width: 595.28, height: 841.89 },
-    letter: { width: 612, height: 792 },
-    legal: { width: 612, height: 1008 },
-    tabloid: { width: 792, height: 1224 },
-  };
-
-  const target =
-    preset === 'custom'
-      ? {
-          width: Math.max(72, customDims?.widthPt ?? 595.28),
-          height: Math.max(72, customDims?.heightPt ?? 841.89),
-        }
-      : SIZES[preset];
-
-  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const outDoc = await PDFDocument.create();
-  const total = srcDoc.getPageCount();
-  const targetSet = new Set(parsePageRanges(pageRange, total));
-
-  for (let i = 0; i < total; i++) {
-    if (!targetSet.has(i)) {
-      const [copied] = await outDoc.copyPages(srcDoc, [i]);
-      outDoc.addPage(copied);
-      continue;
-    }
-
-    const srcPage = srcDoc.getPage(i);
-    const { width: srcW, height: srcH } = srcPage.getSize();
-    const isLandscape = srcW > srcH;
-    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
-    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
-
-    const embedded = await outDoc.embedPage(srcPage);
-    const outPage = outDoc.addPage([outW, outH]);
-    const scale = Math.min(outW / srcW, outH / srcH);
-    const drawW = srcW * scale;
-    const drawH = srcH * scale;
-    outPage.drawPage(embedded, {
-      x: (outW - drawW) / 2,
-      y: (outH - drawH) / 2,
-      width: drawW,
-      height: drawH,
-    });
-  }
-
-  return outDoc.save({ useObjectStreams: true });
 }
 
 async function resolveFont(
