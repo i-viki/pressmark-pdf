@@ -18,7 +18,9 @@ import type {
   PageNumberOptions,
   PagePlanItem,
   PdfAnnotation,
+  PdfDocumentProperties,
   PdfMetadataInfo,
+  PdfPageProperty,
   PdfToImageOptions,
   WatermarkOptions,
 } from '../types/pdf';
@@ -109,8 +111,19 @@ export async function getPdfPageCount(bytes: Uint8Array): Promise<number> {
   return doc.getPageCount();
 }
 
-export async function readPdfMetadata(bytes: Uint8Array): Promise<PdfMetadataInfo> {
-  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+function toLocalDatetimeInput(date?: Date): string {
+  if (!date || Number.isNaN(date.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function readPdfHeaderVersion(bytes: Uint8Array): string {
+  const head = String.fromCharCode(...bytes.slice(0, Math.min(32, bytes.length)));
+  const match = head.match(/%PDF-(\d+\.\d+)/);
+  return match ? match[1] : 'Unknown';
+}
+
+function extractMetadataFromDoc(doc: PDFDocument): PdfMetadataInfo {
   return {
     title: doc.getTitle() ?? '',
     author: doc.getAuthor() ?? '',
@@ -118,6 +131,78 @@ export async function readPdfMetadata(bytes: Uint8Array): Promise<PdfMetadataInf
     keywords: doc.getKeywords() ?? '',
     creator: doc.getCreator() ?? '',
     producer: doc.getProducer() ?? '',
+    creationDate: toLocalDatetimeInput(doc.getCreationDate()),
+    modificationDate: toLocalDatetimeInput(doc.getModificationDate()),
+  };
+}
+
+export async function readPdfMetadata(bytes: Uint8Array): Promise<PdfMetadataInfo> {
+  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  return extractMetadataFromDoc(doc);
+}
+
+/**
+ * Inspects technical PDF properties: header version, encryption, AcroForm fields, metadata, and per-page boxes.
+ */
+export async function inspectPdfProperties(bytes: Uint8Array): Promise<PdfDocumentProperties> {
+  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const pdfVersion = readPdfHeaderVersion(bytes);
+  const metadata = extractMetadataFromDoc(doc);
+
+  let formFields: Array<{ name: string; type: string }> = [];
+  try {
+    const fields = doc.getForm().getFields();
+    formFields = fields.map((f) => ({
+      name: f.getName(),
+      type: f.constructor.name.replace(/^PDF/, ''),
+    }));
+  } catch {
+    formFields = [];
+  }
+
+  const pages: PdfPageProperty[] = [];
+  const count = doc.getPageCount();
+  for (let i = 0; i < count; i++) {
+    const page = doc.getPage(i);
+    const { width, height } = page.getSize();
+    const rot = ((page.getRotation().angle % 360) + 360) % 360;
+    const swapped = rot === 90 || rot === 270;
+    const visW = Math.round((swapped ? height : width) * 100) / 100;
+    const visH = Math.round((swapped ? width : height) * 100) / 100;
+    const media = page.getMediaBox();
+    const crop = page.getCropBox() || media;
+
+    pages.push({
+      pageNumber: i + 1,
+      widthPt: visW,
+      heightPt: visH,
+      rotation: rot,
+      orientation:
+        Math.abs(visW - visH) < 1 ? 'Square' : visW > visH ? 'Landscape' : 'Portrait',
+      mediaBox: [
+        Math.round(media.x),
+        Math.round(media.y),
+        Math.round(media.width),
+        Math.round(media.height),
+      ],
+      cropBox: [
+        Math.round(crop.x),
+        Math.round(crop.y),
+        Math.round(crop.width),
+        Math.round(crop.height),
+      ],
+    });
+  }
+
+  return {
+    pdfVersion,
+    pageCount: count,
+    fileSizeBytes: bytes.length,
+    isEncrypted: doc.isEncrypted,
+    formFieldCount: formFields.length,
+    formFields,
+    metadata,
+    pages,
   };
 }
 
@@ -322,6 +407,64 @@ export async function createSamplePdf(): Promise<Uint8Array> {
   });
 
   return doc.save({ useObjectStreams: true });
+}
+
+/**
+ * Scales and centers selected PDF pages onto a target standard or custom page size.
+ */
+export async function resizePdfPages(
+  bytes: Uint8Array,
+  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
+  customDims?: { widthPt: number; heightPt: number },
+  pageRange: string = 'all'
+): Promise<Uint8Array> {
+  const SIZES = {
+    a4: { width: 595.28, height: 841.89 },
+    letter: { width: 612, height: 792 },
+    legal: { width: 612, height: 1008 },
+    tabloid: { width: 792, height: 1224 },
+  };
+
+  const target =
+    preset === 'custom'
+      ? {
+          width: Math.max(72, customDims?.widthPt ?? 595.28),
+          height: Math.max(72, customDims?.heightPt ?? 841.89),
+        }
+      : SIZES[preset];
+
+  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const outDoc = await PDFDocument.create();
+  const total = srcDoc.getPageCount();
+  const targetSet = new Set(parsePageRanges(pageRange, total));
+
+  for (let i = 0; i < total; i++) {
+    if (!targetSet.has(i)) {
+      const [copied] = await outDoc.copyPages(srcDoc, [i]);
+      outDoc.addPage(copied);
+      continue;
+    }
+
+    const srcPage = srcDoc.getPage(i);
+    const { width: srcW, height: srcH } = srcPage.getSize();
+    const isLandscape = srcW > srcH;
+    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
+    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
+
+    const embedded = await outDoc.embedPage(srcPage);
+    const outPage = outDoc.addPage([outW, outH]);
+    const scale = Math.min(outW / srcW, outH / srcH);
+    const drawW = srcW * scale;
+    const drawH = srcH * scale;
+    outPage.drawPage(embedded, {
+      x: (outW - drawW) / 2,
+      y: (outH - drawH) / 2,
+      width: drawW,
+      height: drawH,
+    });
+  }
+
+  return outDoc.save({ useObjectStreams: true });
 }
 
 /**
@@ -644,6 +787,64 @@ export async function imagesToPdf(
 }
 
 /**
+ * Scales and centers selected PDF pages onto a target standard or custom page size.
+ */
+export async function resizePdfPages(
+  bytes: Uint8Array,
+  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
+  customDims?: { widthPt: number; heightPt: number },
+  pageRange: string = 'all'
+): Promise<Uint8Array> {
+  const SIZES = {
+    a4: { width: 595.28, height: 841.89 },
+    letter: { width: 612, height: 792 },
+    legal: { width: 612, height: 1008 },
+    tabloid: { width: 792, height: 1224 },
+  };
+
+  const target =
+    preset === 'custom'
+      ? {
+          width: Math.max(72, customDims?.widthPt ?? 595.28),
+          height: Math.max(72, customDims?.heightPt ?? 841.89),
+        }
+      : SIZES[preset];
+
+  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const outDoc = await PDFDocument.create();
+  const total = srcDoc.getPageCount();
+  const targetSet = new Set(parsePageRanges(pageRange, total));
+
+  for (let i = 0; i < total; i++) {
+    if (!targetSet.has(i)) {
+      const [copied] = await outDoc.copyPages(srcDoc, [i]);
+      outDoc.addPage(copied);
+      continue;
+    }
+
+    const srcPage = srcDoc.getPage(i);
+    const { width: srcW, height: srcH } = srcPage.getSize();
+    const isLandscape = srcW > srcH;
+    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
+    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
+
+    const embedded = await outDoc.embedPage(srcPage);
+    const outPage = outDoc.addPage([outW, outH]);
+    const scale = Math.min(outW / srcW, outH / srcH);
+    const drawW = srcW * scale;
+    const drawH = srcH * scale;
+    outPage.drawPage(embedded, {
+      x: (outW - drawW) / 2,
+      y: (outH - drawH) / 2,
+      width: drawW,
+      height: drawH,
+    });
+  }
+
+  return outDoc.save({ useObjectStreams: true });
+}
+
+/**
  * Maps visual normalized coordinates (nx, ny in 0..1 from top-left) onto unrotated PDF page coordinates.
  */
 export function visualToPdfPoint(
@@ -800,6 +1001,64 @@ export async function applyWatermarkAndNumbers(
 }
 
 /**
+ * Scales and centers selected PDF pages onto a target standard or custom page size.
+ */
+export async function resizePdfPages(
+  bytes: Uint8Array,
+  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
+  customDims?: { widthPt: number; heightPt: number },
+  pageRange: string = 'all'
+): Promise<Uint8Array> {
+  const SIZES = {
+    a4: { width: 595.28, height: 841.89 },
+    letter: { width: 612, height: 792 },
+    legal: { width: 612, height: 1008 },
+    tabloid: { width: 792, height: 1224 },
+  };
+
+  const target =
+    preset === 'custom'
+      ? {
+          width: Math.max(72, customDims?.widthPt ?? 595.28),
+          height: Math.max(72, customDims?.heightPt ?? 841.89),
+        }
+      : SIZES[preset];
+
+  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const outDoc = await PDFDocument.create();
+  const total = srcDoc.getPageCount();
+  const targetSet = new Set(parsePageRanges(pageRange, total));
+
+  for (let i = 0; i < total; i++) {
+    if (!targetSet.has(i)) {
+      const [copied] = await outDoc.copyPages(srcDoc, [i]);
+      outDoc.addPage(copied);
+      continue;
+    }
+
+    const srcPage = srcDoc.getPage(i);
+    const { width: srcW, height: srcH } = srcPage.getSize();
+    const isLandscape = srcW > srcH;
+    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
+    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
+
+    const embedded = await outDoc.embedPage(srcPage);
+    const outPage = outDoc.addPage([outW, outH]);
+    const scale = Math.min(outW / srcW, outH / srcH);
+    const drawW = srcW * scale;
+    const drawH = srcH * scale;
+    outPage.drawPage(embedded, {
+      x: (outW - drawW) / 2,
+      y: (outH - drawH) / 2,
+      width: drawW,
+      height: drawH,
+    });
+  }
+
+  return outDoc.save({ useObjectStreams: true });
+}
+
+/**
  * Updates or strips PDF metadata and optionally flattens AcroForm fields.
  */
 export async function updateMetadataAndFlatten(
@@ -816,8 +1075,10 @@ export async function updateMetadataAndFlatten(
     doc.setKeywords([]);
     doc.setCreator('');
     doc.setProducer('');
+    doc.setCreationDate(new Date(0));
+    doc.setModificationDate(new Date(0));
   } else {
-    doc.setTitle(metadata.title);
+    doc.setTitle(metadata.title, { showInWindowTitleBar: true });
     doc.setAuthor(metadata.author);
     doc.setSubject(metadata.subject);
     doc.setKeywords(
@@ -828,6 +1089,19 @@ export async function updateMetadataAndFlatten(
     );
     doc.setCreator(metadata.creator);
     doc.setProducer(metadata.producer);
+
+    if (metadata.creationDate) {
+      const cDate = new Date(metadata.creationDate);
+      if (!Number.isNaN(cDate.getTime())) {
+        doc.setCreationDate(cDate);
+      }
+    }
+    if (metadata.modificationDate) {
+      const mDate = new Date(metadata.modificationDate);
+      if (!Number.isNaN(mDate.getTime())) {
+        doc.setModificationDate(mDate);
+      }
+    }
   }
 
   if (options.flattenForms) {
@@ -840,6 +1114,64 @@ export async function updateMetadataAndFlatten(
   }
 
   return doc.save({ useObjectStreams: true });
+}
+
+/**
+ * Scales and centers selected PDF pages onto a target standard or custom page size.
+ */
+export async function resizePdfPages(
+  bytes: Uint8Array,
+  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
+  customDims?: { widthPt: number; heightPt: number },
+  pageRange: string = 'all'
+): Promise<Uint8Array> {
+  const SIZES = {
+    a4: { width: 595.28, height: 841.89 },
+    letter: { width: 612, height: 792 },
+    legal: { width: 612, height: 1008 },
+    tabloid: { width: 792, height: 1224 },
+  };
+
+  const target =
+    preset === 'custom'
+      ? {
+          width: Math.max(72, customDims?.widthPt ?? 595.28),
+          height: Math.max(72, customDims?.heightPt ?? 841.89),
+        }
+      : SIZES[preset];
+
+  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const outDoc = await PDFDocument.create();
+  const total = srcDoc.getPageCount();
+  const targetSet = new Set(parsePageRanges(pageRange, total));
+
+  for (let i = 0; i < total; i++) {
+    if (!targetSet.has(i)) {
+      const [copied] = await outDoc.copyPages(srcDoc, [i]);
+      outDoc.addPage(copied);
+      continue;
+    }
+
+    const srcPage = srcDoc.getPage(i);
+    const { width: srcW, height: srcH } = srcPage.getSize();
+    const isLandscape = srcW > srcH;
+    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
+    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
+
+    const embedded = await outDoc.embedPage(srcPage);
+    const outPage = outDoc.addPage([outW, outH]);
+    const scale = Math.min(outW / srcW, outH / srcH);
+    const drawW = srcW * scale;
+    const drawH = srcH * scale;
+    outPage.drawPage(embedded, {
+      x: (outW - drawW) / 2,
+      y: (outH - drawH) / 2,
+      width: drawW,
+      height: drawH,
+    });
+  }
+
+  return outDoc.save({ useObjectStreams: true });
 }
 
 /**
@@ -871,6 +1203,64 @@ export async function cropPdfPages(
   }
 
   return doc.save({ useObjectStreams: true });
+}
+
+/**
+ * Scales and centers selected PDF pages onto a target standard or custom page size.
+ */
+export async function resizePdfPages(
+  bytes: Uint8Array,
+  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
+  customDims?: { widthPt: number; heightPt: number },
+  pageRange: string = 'all'
+): Promise<Uint8Array> {
+  const SIZES = {
+    a4: { width: 595.28, height: 841.89 },
+    letter: { width: 612, height: 792 },
+    legal: { width: 612, height: 1008 },
+    tabloid: { width: 792, height: 1224 },
+  };
+
+  const target =
+    preset === 'custom'
+      ? {
+          width: Math.max(72, customDims?.widthPt ?? 595.28),
+          height: Math.max(72, customDims?.heightPt ?? 841.89),
+        }
+      : SIZES[preset];
+
+  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const outDoc = await PDFDocument.create();
+  const total = srcDoc.getPageCount();
+  const targetSet = new Set(parsePageRanges(pageRange, total));
+
+  for (let i = 0; i < total; i++) {
+    if (!targetSet.has(i)) {
+      const [copied] = await outDoc.copyPages(srcDoc, [i]);
+      outDoc.addPage(copied);
+      continue;
+    }
+
+    const srcPage = srcDoc.getPage(i);
+    const { width: srcW, height: srcH } = srcPage.getSize();
+    const isLandscape = srcW > srcH;
+    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
+    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
+
+    const embedded = await outDoc.embedPage(srcPage);
+    const outPage = outDoc.addPage([outW, outH]);
+    const scale = Math.min(outW / srcW, outH / srcH);
+    const drawW = srcW * scale;
+    const drawH = srcH * scale;
+    outPage.drawPage(embedded, {
+      x: (outW - drawW) / 2,
+      y: (outH - drawH) / 2,
+      width: drawW,
+      height: drawH,
+    });
+  }
+
+  return outDoc.save({ useObjectStreams: true });
 }
 
 async function resolveFont(
@@ -1141,4 +1531,62 @@ export async function bakeAnnotationsToPdf(
   }
 
   return doc.save({ useObjectStreams: true });
+}
+
+/**
+ * Scales and centers selected PDF pages onto a target standard or custom page size.
+ */
+export async function resizePdfPages(
+  bytes: Uint8Array,
+  preset: 'a4' | 'letter' | 'legal' | 'tabloid' | 'custom',
+  customDims?: { widthPt: number; heightPt: number },
+  pageRange: string = 'all'
+): Promise<Uint8Array> {
+  const SIZES = {
+    a4: { width: 595.28, height: 841.89 },
+    letter: { width: 612, height: 792 },
+    legal: { width: 612, height: 1008 },
+    tabloid: { width: 792, height: 1224 },
+  };
+
+  const target =
+    preset === 'custom'
+      ? {
+          width: Math.max(72, customDims?.widthPt ?? 595.28),
+          height: Math.max(72, customDims?.heightPt ?? 841.89),
+        }
+      : SIZES[preset];
+
+  const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const outDoc = await PDFDocument.create();
+  const total = srcDoc.getPageCount();
+  const targetSet = new Set(parsePageRanges(pageRange, total));
+
+  for (let i = 0; i < total; i++) {
+    if (!targetSet.has(i)) {
+      const [copied] = await outDoc.copyPages(srcDoc, [i]);
+      outDoc.addPage(copied);
+      continue;
+    }
+
+    const srcPage = srcDoc.getPage(i);
+    const { width: srcW, height: srcH } = srcPage.getSize();
+    const isLandscape = srcW > srcH;
+    const outW = isLandscape && preset !== 'custom' ? target.height : target.width;
+    const outH = isLandscape && preset !== 'custom' ? target.width : target.height;
+
+    const embedded = await outDoc.embedPage(srcPage);
+    const outPage = outDoc.addPage([outW, outH]);
+    const scale = Math.min(outW / srcW, outH / srcH);
+    const drawW = srcW * scale;
+    const drawH = srcH * scale;
+    outPage.drawPage(embedded, {
+      x: (outW - drawW) / 2,
+      y: (outH - drawH) / 2,
+      width: drawW,
+      height: drawH,
+    });
+  }
+
+  return outDoc.save({ useObjectStreams: true });
 }

@@ -7,10 +7,12 @@ import {
   cropPdfPages,
   formatBytes,
   getPdfPageCount,
+  inspectPdfProperties,
   mergePdfs,
   organizePdf,
   parsePageRanges,
   readPdfMetadata,
+  resizePdfPages,
   splitPdf,
   updateMetadataAndFlatten,
   visualToPdfPoint,
@@ -237,5 +239,20 @@ stream encryption method: AESv3
     const userInfo = parseQpdfEncryptionOutput(userPwOut);
     expect(userInfo.status).toBe('user-password-required');
     expect(userInfo.keyLengthBits).toBe(256);
+  });
+
+  it('inspects PDF properties and resizes pages cleanly', async () => {
+    const sample = await createSamplePdf();
+    const props = await inspectPdfProperties(sample);
+    expect(props.pageCount).toBe(3);
+    expect(props.isEncrypted).toBe(false);
+    expect(props.pages).toHaveLength(3);
+    expect(props.pages[0].orientation).toBe('Portrait');
+    expect(props.metadata.title).toBe('Pressmark Sample Document');
+
+    const resized = await resizePdfPages(sample, 'letter');
+    const resizedProps = await inspectPdfProperties(resized);
+    expect(Math.round(resizedProps.pages[0].widthPt)).toBe(612);
+    expect(Math.round(resizedProps.pages[0].heightPt)).toBe(792);
   });
 });

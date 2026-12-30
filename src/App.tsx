@@ -124,8 +124,8 @@ const NAV_SECTIONS: NavSection[] = [
       },
       {
         id: 'protect-meta',
-        label: 'Metadata & Crop',
-        shortDesc: 'Strip info, flatten, crop',
+        label: 'PDF Properties',
+        shortDesc: 'Inspect, edit meta, resize',
         icon: ShieldCheck,
       },
       {

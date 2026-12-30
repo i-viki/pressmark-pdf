@@ -119,10 +119,10 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
   },
   {
     id: 'protect-meta',
-    category: 'Metadata',
-    title: 'Metadata, Flatten & Crop',
+    category: 'Properties',
+    title: 'Inspect & Edit Properties',
     description:
-      'Inspect or strip identifying Author/Producer metadata, flatten AcroForm fields, and trim page margins visually.',
+      'Inspect PDF version, dimensions, forms & dates, edit or strip metadata, resize page sizes, flatten forms, and crop margins.',
     icon: ShieldCheck,
   },
   {

@@ -192,6 +192,29 @@ export interface PdfMetadataInfo {
   keywords: string;
   creator: string;
   producer: string;
+  creationDate?: string;
+  modificationDate?: string;
+}
+
+export interface PdfPageProperty {
+  pageNumber: number;
+  widthPt: number;
+  heightPt: number;
+  rotation: number;
+  orientation: 'Portrait' | 'Landscape' | 'Square';
+  mediaBox: [number, number, number, number];
+  cropBox: [number, number, number, number];
+}
+
+export interface PdfDocumentProperties {
+  pdfVersion: string;
+  pageCount: number;
+  fileSizeBytes: number;
+  isEncrypted: boolean;
+  formFieldCount: number;
+  formFields: Array<{ name: string; type: string }>;
+  metadata: PdfMetadataInfo;
+  pages: PdfPageProperty[];
 }
 
 export interface MergeItem {
