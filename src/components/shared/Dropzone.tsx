@@ -15,7 +15,7 @@ export const Dropzone: React.FC<DropzoneProps> = ({
   accept = 'application/pdf,.pdf',
   multiple = false,
   title = 'Drop PDF file here',
-  subtitle = 'or click to browse from your computer — processed 100% locally in your browser',
+  subtitle = 'or click to browse from your computer, processed 100% locally in your browser',
   onFiles,
   onLoadSample,
   compact = false,

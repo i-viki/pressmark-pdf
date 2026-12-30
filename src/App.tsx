@@ -573,7 +573,7 @@ export function App() {
                 href="https://jayavignesh.dev"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Jayavignesh — jayavignesh.dev"
+                title="Jayavignesh (jayavignesh.dev)"
                 className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-900 hover:text-orange-400"
               >
                 <Globe className="h-4 w-4" />
@@ -582,7 +582,7 @@ export function App() {
                 href="https://www.linkedin.com/in/jayavigneshj/"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Jayavignesh — LinkedIn"
+                title="Jayavignesh (LinkedIn)"
                 className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-900 hover:text-sky-400"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">

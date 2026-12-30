@@ -134,7 +134,7 @@ export const ImagesToPdfTool: React.FC<ImagesToPdfToolProps> = ({ onOpenResultIn
         multiple
         compact={items.length > 0}
         title="Drop images here (PNG, JPG, WebP)"
-        subtitle="Add as many images as you need — reorder them below before generating your PDF"
+        subtitle="Add as many images as you need and reorder them below before generating your PDF"
         onFiles={handleFiles}
       />
 

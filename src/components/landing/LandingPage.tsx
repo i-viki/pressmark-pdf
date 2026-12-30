@@ -135,7 +135,7 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
 const FAQS = [
   {
     q: 'Are my PDFs ever uploaded to a server?',
-    a: 'Never. Every operation — rendering, merging, compression, OCR-free text extraction, and QPDF decryption — executes locally inside your browser using JavaScript and WebAssembly Workers.',
+    a: 'Never. Every operation (rendering, merging, compression, OCR-free text extraction, and QPDF decryption) executes locally inside your browser using JavaScript and WebAssembly Workers.',
   },
   {
     q: 'How does Unlock PDF work without losing quality?',
@@ -276,7 +276,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <div className="space-y-4">
               <h1 className="text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:text-[54px] lg:leading-[1.06]">
-                Edit, unlock, merge, and compress PDFs —{' '}
+                Edit, unlock, merge, and compress PDFs,{' '}
                 <span className="text-orange-500">100% in your browser.</span>
               </h1>
               <p className="max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -533,7 +533,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
               <h3 className="text-base font-semibold text-zinc-100">Zero Server Exposure</h3>
               <p className="text-xs leading-relaxed text-zinc-400">
-                Contracts, tax forms, and confidential reports stay strictly inside your browser tab memory. Inspect network requests anytime — zero document bytes leave your machine.
+                Contracts, tax forms, and confidential reports stay strictly inside your browser tab memory. Inspect network requests anytime: zero document bytes leave your machine.
               </p>
             </div>
 
@@ -557,7 +557,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Non-Destructive Cross-Tool Flow
               </h3>
               <p className="text-xs leading-relaxed text-zinc-400">
-                Unlock a restricted PDF, merge it with another file, rotate pages, add a signature, and compress the output — all in one shared workspace without re-uploading.
+                Unlock a restricted PDF, merge it with another file, rotate pages, add a signature, and compress the output, all in one shared workspace without re-uploading.
               </p>
             </div>
           </div>

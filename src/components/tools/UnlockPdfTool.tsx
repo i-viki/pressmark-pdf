@@ -173,7 +173,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
             Unlock PDF (Lock Remover) & AES-256 Encrypt
           </h2>
           <p className="mt-1 text-sm text-zinc-400">
-            Losslessly strip owner permission restrictions (print/copy/edit blocks) or decrypt password-protected PDFs using QPDF 12.4 WASM — 100% in-browser.
+            Losslessly strip owner permission restrictions (print/copy/edit blocks) or decrypt password-protected PDFs using QPDF 12.4 WASM, 100% in-browser.
           </p>
         </div>
 
@@ -218,7 +218,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                 ? 'Drop a locked or password-protected PDF here'
                 : 'Drop a PDF to encrypt with AES-256'
             }
-            subtitle="Processed locally via QPDF WebAssembly — never leaves your device"
+            subtitle="Processed locally via QPDF WebAssembly, never leaves your device"
             onFiles={handleFiles}
             onLoadSample={!targetFile ? onLoadSample : undefined}
           />
@@ -422,7 +422,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs text-zinc-400 mb-1">
-                    Open Password (optional — leave blank for Permission Lock only)
+                    Open Password (optional, leave blank for Permission Lock only)
                   </label>
                   <input
                     type="text"

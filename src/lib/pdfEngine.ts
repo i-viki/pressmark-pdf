@@ -126,7 +126,7 @@ export async function readPdfMetadata(bytes: Uint8Array): Promise<PdfMetadataInf
  */
 export async function createSamplePdf(): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  doc.setTitle('Pressmark — Sample Document');
+  doc.setTitle('Pressmark Sample Document');
   doc.setAuthor('Pressmark');
   doc.setSubject('Interactive PDF Editing & Toolkit Demo');
   doc.setKeywords(['sample', 'pdf', 'editor', 'demo']);
