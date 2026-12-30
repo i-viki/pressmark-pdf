@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import {
   Combine,
@@ -25,25 +25,42 @@ import {
   X,
 } from 'lucide-react';
 import type { LoadedPdf, ToolId } from './types/pdf';
-import {
-  createSamplePdf,
-  downloadPdfBytes,
-  formatBytes,
-  getPdfPageCount,
-} from './lib/pdfEngine';
-import { loadPdfJsDocument } from './lib/pdfjs';
-import { PdfVisualEditor } from './components/editor/PdfVisualEditor';
-import { MergeTool } from './components/tools/MergeTool';
-import { SplitTool } from './components/tools/SplitTool';
-import { OrganizeTool } from './components/tools/OrganizeTool';
-import { CompressTool } from './components/tools/CompressTool';
-import { PdfToImageTool } from './components/tools/PdfToImageTool';
-import { ImagesToPdfTool } from './components/tools/ImagesToPdfTool';
-import { WatermarkTool } from './components/tools/WatermarkTool';
-import { ProtectMetaTool } from './components/tools/ProtectMetaTool';
-import { UnlockPdfTool } from './components/tools/UnlockPdfTool';
-import { ExtractTextTool } from './components/tools/ExtractTextTool';
+import { downloadPdfBytes, formatBytes } from './lib/format';
 import { LandingPage } from './components/landing/LandingPage';
+
+const PdfVisualEditor = lazy(() =>
+  import('./components/editor/PdfVisualEditor').then((m) => ({ default: m.PdfVisualEditor }))
+);
+const MergeTool = lazy(() =>
+  import('./components/tools/MergeTool').then((m) => ({ default: m.MergeTool }))
+);
+const SplitTool = lazy(() =>
+  import('./components/tools/SplitTool').then((m) => ({ default: m.SplitTool }))
+);
+const OrganizeTool = lazy(() =>
+  import('./components/tools/OrganizeTool').then((m) => ({ default: m.OrganizeTool }))
+);
+const CompressTool = lazy(() =>
+  import('./components/tools/CompressTool').then((m) => ({ default: m.CompressTool }))
+);
+const PdfToImageTool = lazy(() =>
+  import('./components/tools/PdfToImageTool').then((m) => ({ default: m.PdfToImageTool }))
+);
+const ImagesToPdfTool = lazy(() =>
+  import('./components/tools/ImagesToPdfTool').then((m) => ({ default: m.ImagesToPdfTool }))
+);
+const WatermarkTool = lazy(() =>
+  import('./components/tools/WatermarkTool').then((m) => ({ default: m.WatermarkTool }))
+);
+const ProtectMetaTool = lazy(() =>
+  import('./components/tools/ProtectMetaTool').then((m) => ({ default: m.ProtectMetaTool }))
+);
+const UnlockPdfTool = lazy(() =>
+  import('./components/tools/UnlockPdfTool').then((m) => ({ default: m.UnlockPdfTool }))
+);
+const ExtractTextTool = lazy(() =>
+  import('./components/tools/ExtractTextTool').then((m) => ({ default: m.ExtractTextTool }))
+);
 
 interface NavSection {
   title: string;
@@ -175,6 +192,7 @@ export function App() {
     setLoadingPdf(true);
     setLoadError(null);
     try {
+      const { getPdfPageCount } = await import('./lib/pdfEngine');
       const pageCount = await getPdfPageCount(bytes);
       setActivePdf({
         id: crypto.randomUUID(),
@@ -201,7 +219,8 @@ export function App() {
       return;
     }
 
-    loadPdfJsDocument(activePdf.bytes)
+    import('./lib/pdfjs')
+      .then(({ loadPdfJsDocument }) => loadPdfJsDocument(activePdf.bytes))
       .then((doc) => {
         if (cancelled) {
           doc.cleanup().catch(() => {});
@@ -232,6 +251,7 @@ export function App() {
   };
 
   const handleLoadSample = async () => {
+    const { createSamplePdf } = await import('./lib/pdfEngine');
     const sampleBytes = await createSamplePdf();
     await loadBytesAsActivePdf(sampleBytes, 'Pressmark-Sample-Document.pdf');
   };
@@ -620,7 +640,13 @@ export function App() {
               Loading PDF document...
             </div>
           ) : (
-            <>
+            <Suspense
+              fallback={
+                <div className="flex h-full items-center justify-center font-mono text-xs text-[var(--pm-ink-muted)]">
+                  Loading tool module...
+                </div>
+              }
+            >
               {activeTool === 'editor' && (
                 <PdfVisualEditor
                   activePdf={activePdf}
@@ -704,7 +730,7 @@ export function App() {
                   onLoadSample={handleLoadSample}
                 />
               )}
-            </>
+            </Suspense>
           )}
         </main>
       </div>
