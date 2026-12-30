@@ -96,10 +96,10 @@ export const PdfPageCanvas: React.FC<PdfPageCanvasProps> = ({
     <div className={`relative inline-flex items-center justify-center bg-white ${className}`}>
       <canvas ref={canvasRef} className="block max-w-full" />
       {rendering && (
-        <div className="pointer-events-none absolute inset-0 bg-zinc-900/5 animate-pulse" />
+        <div className="pointer-events-none absolute inset-0 bg-[#f2f5f3]/60 animate-pulse" />
       )}
       {error && (
-        <div className="absolute inset-0 flex items-center justify-center bg-zinc-900/90 p-2 text-center text-xs text-rose-400">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#f2f5f3]/95 p-2 text-center text-xs text-rose-700">
           {error}
         </div>
       )}

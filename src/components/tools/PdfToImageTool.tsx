@@ -82,26 +82,26 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
   return (
     <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold text-zinc-100">PDF to Images</h2>
-        <p className="mt-1 text-sm text-zinc-400">
+        <h2 className="text-xl font-bold text-black">PDF to Images</h2>
+        <p className="mt-1 text-sm text-[#58635b]">
           Render PDF pages as crisp PNG, JPEG, or WebP images at up to 3x resolution and download individually or as a ZIP.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5 h-fit">
+        <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5 h-fit">
           <div>
-            <label className="block text-xs text-zinc-400 mb-1.5">Image Format</label>
+            <label className="block text-xs text-[#58635b] mb-1.5">Image Format</label>
             <div className="grid grid-cols-3 gap-2">
               {(['png', 'jpeg', 'webp'] as ImageExportFormat[]).map((fmt) => (
                 <button
                   key={fmt}
                   type="button"
                   onClick={() => setOptions((o) => ({ ...o, format: fmt }))}
-                  className={`rounded-xl border py-2 text-xs font-semibold uppercase transition ${
+                  className={`rounded-[6px] border py-2 text-xs font-semibold uppercase transition ${
                     options.format === fmt
-                      ? 'border-orange-500 bg-orange-500/15 text-orange-200'
-                      : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700'
+                      ? 'border-[#08872b] bg-[#ebf9f4] text-[#0d6731]'
+                      : 'border-[#d2d9d4] bg-white text-[#58635b] hover:border-[#b6bfb8]'
                   }`}
                 >
                   {fmt}
@@ -111,7 +111,7 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs text-zinc-400 mb-1.5">Resolution / DPI Scale</label>
+            <label className="block text-xs text-[#58635b] mb-1.5">Resolution / DPI Scale</label>
             <div className="grid grid-cols-4 gap-1.5">
               {[
                 { scale: 1, label: '1x (72dpi)' },
@@ -125,8 +125,8 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
                   onClick={() => setOptions((o) => ({ ...o, scale: item.scale }))}
                   className={`rounded-lg border py-1.5 text-[11px] font-medium transition ${
                     options.scale === item.scale
-                      ? 'border-orange-500 bg-orange-500/15 text-orange-200'
-                      : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700'
+                      ? 'border-[#08872b] bg-[#ebf9f4] text-[#0d6731]'
+                      : 'border-[#d2d9d4] bg-white text-[#58635b] hover:border-[#b6bfb8]'
                   }`}
                 >
                   {item.label}
@@ -138,8 +138,8 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
           {options.format !== 'png' && (
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-zinc-400">Quality</span>
-                <span className="font-mono text-zinc-200">{Math.round(options.quality * 100)}%</span>
+                <span className="text-[#58635b]">Quality</span>
+                <span className="font-mono text-[#1f2328]">{Math.round(options.quality * 100)}%</span>
               </div>
               <input
                 type="range"
@@ -150,13 +150,13 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
                 onChange={(e) =>
                   setOptions((o) => ({ ...o, quality: parseFloat(e.target.value) }))
                 }
-                className="w-full accent-orange-500"
+                className="w-full accent-[#08872b]"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs text-zinc-400 mb-1.5">
+            <label className="block text-xs text-[#58635b] mb-1.5">
               Pages to export (total: {activePdf.pageCount})
             </label>
             <input
@@ -164,12 +164,12 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
               value={options.pageRange}
               onChange={(e) => setOptions((o) => ({ ...o, pageRange: e.target.value }))}
               placeholder="all or 1-3, 5"
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-mono text-zinc-100 outline-none focus:border-orange-500"
+              className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs font-mono text-black outline-none focus:border-[#08872b]"
             />
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
+            <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
               {error}
             </div>
           )}
@@ -177,7 +177,7 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
           <button
             onClick={handleExport}
             disabled={progress !== null}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-500 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#08872b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0d6731] disabled:opacity-50"
           >
             <ImageIcon className="h-4 w-4" />
             {progress
@@ -188,7 +188,7 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
           {images.length > 0 && (
             <button
               onClick={handleDownloadZip}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500"
+              className="flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#08872b] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0d6731]"
             >
               <Archive className="h-4 w-4" />
               Download All {images.length} Images (ZIP)
@@ -198,10 +198,10 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
 
         <div className="lg:col-span-2">
           {images.length === 0 ? (
-            <div className="flex h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/30 text-center p-6">
-              <ImageIcon className="h-10 w-10 text-zinc-600 mb-3" />
-              <p className="text-sm font-medium text-zinc-300">No rendered images yet</p>
-              <p className="mt-1 text-xs text-zinc-500">
+            <div className="flex h-72 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#d2d9d4] bg-[#f2f5f3] text-center p-6">
+              <ImageIcon className="h-10 w-10 text-[#58635b] mb-3" />
+              <p className="text-sm font-medium text-[#1f2328]">No rendered images yet</p>
+              <p className="mt-1 text-xs text-[#58635b]">
                 Choose your format and DPI scale, then click Convert Pages to Images.
               </p>
             </div>
@@ -210,28 +210,28 @@ export const PdfToImageTool: React.FC<PdfToImageToolProps> = ({
               {images.map((img) => (
                 <div
                   key={img.pageNumber}
-                  className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3"
+                  className="flex flex-col rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-3"
                 >
-                  <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                  <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-[#58635b]">
                     <span>Page {img.pageNumber}</span>
                     <span>
                       {img.width}×{img.height}
                     </span>
                   </div>
-                  <div className="flex-1 overflow-hidden rounded-xl bg-checkerboard p-1.5 flex items-center justify-center">
+                  <div className="flex-1 overflow-hidden rounded-[6px] bg-checkerboard p-1.5 flex items-center justify-center">
                     <img
                       src={img.dataUrl}
                       alt={img.name}
                       className="max-h-56 rounded object-contain shadow"
                     />
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-zinc-800">
-                    <span className="text-[11px] font-mono text-zinc-400">
+                  <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-[#d2d9d4]">
+                    <span className="text-[11px] font-mono text-[#58635b]">
                       {formatBytes(img.blob.size)}
                     </span>
                     <button
                       onClick={() => downloadBlob(img.blob, img.name)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-100 hover:bg-orange-600"
+                      className="inline-flex items-center gap-1 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-2.5 py-1 text-xs font-medium text-black hover:border-[#08872b] hover:bg-[#08872b] hover:text-white"
                     >
                       <Download className="h-3 w-3" /> Save
                     </button>

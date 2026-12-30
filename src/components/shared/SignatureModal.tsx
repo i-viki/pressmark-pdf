@@ -10,7 +10,7 @@ interface SignatureModalProps {
 export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, onInsert }) => {
   const [tab, setTab] = useState<'draw' | 'type' | 'upload'>('draw');
   const [inkColor, setInkColor] = useState('#0f172a');
-  const [typedText, setTypedText] = useState('Alex Morgan');
+  const [typedText, setTypedText] = useState('Jayavignesh');
   const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
@@ -117,7 +117,6 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        // Convert to PNG via canvas so pdf-lib embedPng always succeeds (even for WebP)
         const img = new Image();
         img.onload = () => {
           const c = document.createElement('canvas');
@@ -134,22 +133,21 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
-          <h3 className="text-base font-semibold text-zinc-100">Create Signature</h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-lg rounded-[8px] border border-[#d2d9d4] bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-[#e4ebe6] px-5 py-3.5">
+          <h3 className="text-base font-medium text-black">Create Signature</h3>
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+            className="rounded-[6px] p-1.5 text-[#58635b] hover:bg-[#f0f0f0] hover:text-black"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          {/* Tabs + Ink color */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-xl bg-zinc-950 p-1 ring-1 ring-zinc-800">
+            <div className="inline-flex rounded-[6px] border border-[#d2d9d4] bg-[#f2f5f3] p-1">
               {[
                 { id: 'draw', label: 'Draw', icon: PenTool },
                 { id: 'type', label: 'Type', icon: Type },
@@ -160,10 +158,10 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                   <button
                     key={t.id}
                     onClick={() => setTab(t.id as 'draw' | 'type' | 'upload')}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-medium transition ${
                       tab === t.id
-                        ? 'bg-orange-600 text-white shadow'
-                        : 'text-zinc-400 hover:text-zinc-200'
+                        ? 'bg-[#08872b] text-white'
+                        : 'text-[#58635b] hover:text-black'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -175,13 +173,13 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
             {tab !== 'upload' && (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-zinc-400">Ink:</span>
-                {['#0f172a', '#1d4ed8', '#dc2626'].map((c) => (
+                <span className="text-xs text-[#58635b]">Ink:</span>
+                {['#0f172a', '#0055d5', '#08872b'].map((c) => (
                   <button
                     key={c}
                     onClick={() => setInkColor(c)}
                     className={`h-6 w-6 rounded-full border-2 transition ${
-                      inkColor === c ? 'border-white scale-110' : 'border-zinc-700'
+                      inkColor === c ? 'border-black scale-110' : 'border-[#d2d9d4]'
                     }`}
                     style={{ backgroundColor: c }}
                     title={c}
@@ -193,7 +191,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
           {tab === 'draw' && (
             <div className="space-y-2">
-              <div className="relative overflow-hidden rounded-xl border border-zinc-700 bg-white">
+              <div className="relative overflow-hidden rounded-[6px] border border-[#b6bfb8] bg-white">
                 <canvas
                   ref={canvasRef}
                   width={560}
@@ -204,13 +202,13 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                   onPointerCancel={handlePointerUp}
                   className="h-44 w-full cursor-crosshair touch-none"
                 />
-                <div className="pointer-events-none absolute inset-x-8 bottom-7 border-b border-dashed border-zinc-300" />
+                <div className="pointer-events-none absolute inset-x-8 bottom-7 border-b border-dashed border-[#d2d9d4]" />
               </div>
-              <div className="flex items-center justify-between text-xs text-zinc-400">
+              <div className="flex items-center justify-between text-xs text-[#58635b]">
                 <span>Sign smoothly above the line</span>
                 <button
                   onClick={clearCanvas}
-                  className="inline-flex items-center gap-1 text-zinc-300 hover:text-white"
+                  className="inline-flex items-center gap-1 text-[#1f2328] hover:text-black"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Clear
                 </button>
@@ -225,9 +223,9 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                 value={typedText}
                 onChange={(e) => setTypedText(e.target.value)}
                 placeholder="Type your name..."
-                className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 outline-none focus:border-orange-500"
+                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3.5 py-2 text-sm text-black outline-none focus:border-[#08872b]"
               />
-              <div className="flex h-36 items-center justify-center rounded-xl border border-zinc-700 bg-white px-4">
+              <div className="flex h-36 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f9fbf9] px-4">
                 <span
                   style={{ color: inkColor, fontFamily: '"Caveat", cursive' }}
                   className="text-5xl font-semibold select-none"
@@ -240,9 +238,9 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
 
           {tab === 'upload' && (
             <div className="space-y-3">
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-700 bg-zinc-950/60 p-6 hover:border-orange-500/60">
-                <Upload className="h-6 w-6 text-zinc-400 mb-2" />
-                <span className="text-xs text-zinc-300">Choose PNG or JPG signature image</span>
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-[6px] border border-dashed border-[#b6bfb8] bg-[#f2f5f3] p-6 hover:border-[#08872b]">
+                <Upload className="h-6 w-6 text-[#08872b] mb-2" />
+                <span className="text-xs text-[#1f2328]">Choose PNG or JPG signature image</span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
@@ -251,7 +249,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
                 />
               </label>
               {uploadedUrl && (
-                <div className="flex h-28 items-center justify-center rounded-xl border border-zinc-700 bg-white p-3">
+                <div className="flex h-28 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-white p-3">
                   <img src={uploadedUrl} alt="Uploaded signature" className="max-h-full object-contain" />
                 </div>
               )}
@@ -259,16 +257,16 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({ open, onClose, o
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-zinc-800 px-5 py-3.5">
+        <div className="flex items-center justify-end gap-2.5 border-t border-[#e4ebe6] bg-[#f2f5f3] px-5 py-3.5">
           <button
             onClick={onClose}
-            className="rounded-xl px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800"
+            className="h-8 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3.5 text-xs font-medium text-black hover:bg-[#e4e7e5]"
           >
             Cancel
           </button>
           <button
             onClick={handleConfirm}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow hover:bg-orange-500"
+            className="inline-flex h-8 items-center gap-1.5 rounded-[6px] bg-[#08872b] px-4 text-xs font-medium text-white hover:bg-[#0d6731]"
           >
             <Check className="h-3.5 w-3.5" />
             Place Signature

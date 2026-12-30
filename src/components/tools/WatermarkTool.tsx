@@ -78,21 +78,21 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
   return (
     <div className="mx-auto max-w-5xl space-y-5 p-4 sm:p-6">
       <div>
-        <h2 className="text-xl font-bold text-zinc-100">Watermarks & Page Numbers</h2>
-        <p className="mt-1 text-sm text-zinc-400">
+        <h2 className="text-xl font-bold text-black">Watermarks & Page Numbers</h2>
+        <p className="mt-1 text-sm text-[#58635b]">
           Stamp customizable diagonal or tiled watermarks and dynamic page numbering across your PDF.
         </p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Watermark Card */}
-        <div className="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5">
+        <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Stamp className="h-4 w-4 text-orange-400" />
-              <h3 className="text-sm font-semibold text-zinc-100">Text Watermark</h3>
+              <Stamp className="h-4 w-4 text-[#08872b]" />
+              <h3 className="text-sm font-semibold text-black">Text Watermark</h3>
             </div>
-            <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs text-[#1f2328] cursor-pointer">
               <input
                 type="checkbox"
                 checked={watermark.enabled}
@@ -104,18 +104,18 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
 
           <div className={watermark.enabled ? 'space-y-3.5' : 'space-y-3.5 opacity-40 pointer-events-none'}>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">Watermark Text</label>
+              <label className="block text-xs text-[#58635b] mb-1">Watermark Text</label>
               <input
                 type="text"
                 value={watermark.text}
                 onChange={(e) => setWatermark((w) => ({ ...w, text: e.target.value }))}
-                className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100"
+                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Layout</label>
+                <label className="block text-xs text-[#58635b] mb-1">Layout</label>
                 <select
                   value={watermark.layout}
                   onChange={(e) =>
@@ -124,7 +124,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                       layout: e.target.value as WatermarkOptions['layout'],
                     }))
                   }
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100"
+                  className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black"
                 >
                   <option value="diagonal">Centered Diagonal</option>
                   <option value="center">Centered Horizontal</option>
@@ -132,15 +132,15 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Color</label>
-                <div className="flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-2.5 py-1.5">
+                <label className="block text-xs text-[#58635b] mb-1">Color</label>
+                <div className="flex items-center gap-2 rounded-[6px] border border-[#b6bfb8] bg-white px-2.5 py-1.5">
                   <input
                     type="color"
                     value={watermark.color}
                     onChange={(e) => setWatermark((w) => ({ ...w, color: e.target.value }))}
                     className="h-6 w-8 cursor-pointer bg-transparent"
                   />
-                  <span className="text-xs font-mono text-zinc-300">{watermark.color}</span>
+                  <span className="text-xs font-mono text-[#1f2328]">{watermark.color}</span>
                 </div>
               </div>
             </div>
@@ -148,8 +148,8 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-zinc-400">Size</span>
-                  <span className="font-mono text-zinc-200">{watermark.fontSize} pt</span>
+                  <span className="text-[#58635b]">Size</span>
+                  <span className="font-mono text-[#1f2328]">{watermark.fontSize} pt</span>
                 </div>
                 <input
                   type="range"
@@ -159,13 +159,13 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                   onChange={(e) =>
                     setWatermark((w) => ({ ...w, fontSize: parseInt(e.target.value, 10) }))
                   }
-                  className="w-full accent-orange-500"
+                  className="w-full accent-[#08872b]"
                 />
               </div>
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-zinc-400">Opacity</span>
-                  <span className="font-mono text-zinc-200">{Math.round(watermark.opacity * 100)}%</span>
+                  <span className="text-[#58635b]">Opacity</span>
+                  <span className="font-mono text-[#1f2328]">{Math.round(watermark.opacity * 100)}%</span>
                 </div>
                 <input
                   type="range"
@@ -176,32 +176,32 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                   onChange={(e) =>
                     setWatermark((w) => ({ ...w, opacity: parseFloat(e.target.value) }))
                   }
-                  className="w-full accent-orange-500"
+                  className="w-full accent-[#08872b]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">Apply to pages</label>
+              <label className="block text-xs text-[#58635b] mb-1">Apply to pages</label>
               <input
                 type="text"
                 value={watermark.pageRange}
                 onChange={(e) => setWatermark((w) => ({ ...w, pageRange: e.target.value }))}
                 placeholder="all or 1-3"
-                className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-mono text-zinc-100"
+                className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs font-mono text-black"
               />
             </div>
           </div>
         </div>
 
         {/* Page Numbers Card */}
-        <div className="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5">
+        <div className="space-y-4 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Hash className="h-4 w-4 text-emerald-400" />
-              <h3 className="text-sm font-semibold text-zinc-100">Page Numbers</h3>
+              <Hash className="h-4 w-4 text-[#08872b]" />
+              <h3 className="text-sm font-semibold text-black">Page Numbers</h3>
             </div>
-            <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs text-[#1f2328] cursor-pointer">
               <input
                 type="checkbox"
                 checked={pageNumbers.enabled}
@@ -216,7 +216,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
           <div className={pageNumbers.enabled ? 'space-y-3.5' : 'space-y-3.5 opacity-40 pointer-events-none'}>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Format</label>
+                <label className="block text-xs text-[#58635b] mb-1">Format</label>
                 <select
                   value={pageNumbers.format}
                   onChange={(e) =>
@@ -225,7 +225,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                       format: e.target.value as PageNumberOptions['format'],
                     }))
                   }
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100"
+                  className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black"
                 >
                   <option value="page-n-of-total">Page 1 of N</option>
                   <option value="n-of-total">1 / N</option>
@@ -234,7 +234,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Position</label>
+                <label className="block text-xs text-[#58635b] mb-1">Position</label>
                 <select
                   value={pageNumbers.position}
                   onChange={(e) =>
@@ -243,7 +243,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                       position: e.target.value as PageNumberOptions['position'],
                     }))
                   }
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100"
+                  className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black"
                 >
                   <option value="bottom-center">Bottom Center</option>
                   <option value="bottom-right">Bottom Right</option>
@@ -257,7 +257,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Start At</label>
+                <label className="block text-xs text-[#58635b] mb-1">Start At</label>
                 <input
                   type="number"
                   min={1}
@@ -268,11 +268,11 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                       startAt: Math.max(1, parseInt(e.target.value, 10) || 1),
                     }))
                   }
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-mono text-zinc-100"
+                  className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs font-mono text-black"
                 />
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Font Size</label>
+                <label className="block text-xs text-[#58635b] mb-1">Font Size</label>
                 <input
                   type="number"
                   min={7}
@@ -284,12 +284,12 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                       fontSize: Math.max(7, parseInt(e.target.value, 10) || 10),
                     }))
                   }
-                  className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-mono text-zinc-100"
+                  className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs font-mono text-black"
                 />
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">Color</label>
-                <div className="flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-950 px-2 py-1.5">
+                <label className="block text-xs text-[#58635b] mb-1">Color</label>
+                <div className="flex items-center gap-1.5 rounded-[6px] border border-[#b6bfb8] bg-white px-2 py-1.5">
                   <input
                     type="color"
                     value={pageNumbers.color}
@@ -298,7 +298,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                     }
                     className="h-5 w-7 cursor-pointer bg-transparent"
                   />
-                  <span className="text-[11px] font-mono text-zinc-300 truncate">
+                  <span className="text-[11px] font-mono text-[#1f2328] truncate">
                     {pageNumbers.color}
                   </span>
                 </div>
@@ -309,28 +309,28 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
+        <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
           {error}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/75 px-5 py-4">
-        <div className="text-xs text-zinc-400">
-          Target: <span className="font-medium text-zinc-200">{activePdf.name}</span> ({activePdf.pageCount} pages)
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] px-5 py-4">
+        <div className="text-xs text-[#58635b]">
+          Target: <span className="font-medium text-[#1f2328]">{activePdf.name}</span> ({activePdf.pageCount} pages)
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => handleApply(true)}
             disabled={processing}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-4 py-2 text-xs font-semibold text-black ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5] disabled:opacity-50"
           >
-            <Save className="h-3.5 w-3.5 text-orange-400" />
+            <Save className="h-3.5 w-3.5 text-[#08872b]" />
             Apply to Active PDF
           </button>
           <button
             onClick={() => handleApply(false)}
             disabled={processing}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#08872b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0d6731] disabled:opacity-50"
           >
             <Stamp className="h-3.5 w-3.5" />
             {processing ? 'Processing...' : 'Generate Watermarked PDF'}
@@ -343,7 +343,7 @@ export const WatermarkTool: React.FC<WatermarkToolProps> = ({
                   activePdf.name.replace(/\.pdf$/i, '') + '_stamped.pdf'
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+              className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#08872b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0d6731]"
             >
               <Download className="h-3.5 w-3.5" /> Download ({formatBytes(resultBytes.length)})
             </button>

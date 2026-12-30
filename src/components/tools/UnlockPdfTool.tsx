@@ -169,15 +169,15 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
     <div className="mx-auto max-w-4xl space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-zinc-100">
+          <h2 className="text-xl font-bold text-black">
             Unlock PDF (Lock Remover) & AES-256 Encrypt
           </h2>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[#58635b]">
             Losslessly strip owner permission restrictions (print/copy/edit blocks) or decrypt password-protected PDFs using QPDF 12.4 WASM, 100% in-browser.
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl bg-zinc-900 p-1 ring-1 ring-zinc-800">
+        <div className="inline-flex rounded-[6px] bg-[#f2f5f3] p-1 ring-1 ring-[#d2d9d4]">
           <button
             onClick={() => {
               setMode('unlock');
@@ -185,8 +185,8 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               mode === 'unlock'
-                ? 'bg-orange-600 text-white shadow'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#08872b] text-white shadow'
+                : 'text-[#58635b] hover:text-[#1f2328]'
             }`}
           >
             <Unlock className="h-3.5 w-3.5" />
@@ -199,8 +199,8 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               mode === 'protect'
-                ? 'bg-orange-600 text-white shadow'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#08872b] text-white shadow'
+                : 'text-[#58635b] hover:text-[#1f2328]'
             }`}
           >
             <Lock className="h-3.5 w-3.5" />
@@ -231,41 +231,41 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
             setPassword('');
             setTargetFile({ name: activePdf.name, bytes: activePdf.bytes });
           }}
-          className="inline-flex items-center gap-2 rounded-xl bg-zinc-800 px-3.5 py-2 text-xs font-medium text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-700"
+          className="inline-flex items-center gap-2 rounded-[6px] bg-[#f0f0f0] px-3.5 py-2 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5]"
         >
-          <FileText className="h-3.5 w-3.5 text-orange-400" />
+          <FileText className="h-3.5 w-3.5 text-[#08872b]" />
           Use Active Workspace PDF ({activePdf.name})
         </button>
       )}
 
       {targetFile && (
-        <div className="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5">
+        <div className="space-y-5 rounded-[8px] border border-[#d2d9d4] bg-[#f2f5f3] p-5">
           {/* File header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d2d9d4] pb-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/15 text-orange-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-[6px] bg-[#ebf9f4] text-[#08872b]">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-zinc-100">{targetFile.name}</p>
-                <p className="text-xs font-mono text-zinc-400">
+                <p className="text-sm font-semibold text-black">{targetFile.name}</p>
+                <p className="text-xs font-mono text-[#58635b]">
                   {formatBytes(targetFile.bytes.length)}
                 </p>
               </div>
             </div>
 
             {inspecting ? (
-              <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs text-zinc-300 animate-pulse">
+              <span className="rounded-full bg-[#f0f0f0] px-3 py-1 text-xs text-[#1f2328] animate-pulse">
                 Inspecting encryption...
               </span>
             ) : encInfo ? (
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                   encInfo.status === 'unlocked'
-                    ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30'
+                    ? 'bg-[#ebf9f4] text-[#0d6731] ring-1 ring-[#08872b]/30'
                     : encInfo.status === 'owner-locked'
-                      ? 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30'
-                      : 'bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/30'
+                      ? 'bg-amber-50 text-amber-800 ring-1 ring-amber-300'
+                      : 'bg-rose-50 text-rose-700 ring-1 ring-rose-300'
                 }`}
               >
                 {encInfo.status === 'unlocked' && <ShieldCheck className="h-3.5 w-3.5" />}
@@ -285,12 +285,12 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
           {mode === 'unlock' ? (
             <div className="space-y-4">
               {encInfo && encInfo.restrictions.length > 0 && (
-                <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3.5 space-y-2">
-                  <p className="text-xs font-semibold text-amber-200">
+                <div className="rounded-[6px] border border-amber-300 bg-amber-50 p-3.5 space-y-2">
+                  <p className="text-xs font-semibold text-amber-900">
                     Detected Locks & Restrictions
                     {encInfo.encryptionMethod ? ` (${encInfo.encryptionMethod})` : ''}:
                   </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-amber-100/90">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-amber-900">
                     {encInfo.restrictions.map((r) => (
                       <li key={r} className="flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
@@ -302,18 +302,18 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
               )}
 
               {encInfo?.status === 'unlocked' && (
-                <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
+                <div className="rounded-[6px] border border-[#08872b]/35 bg-[#ebf9f4] p-3.5 text-xs text-[#0d6731]">
                   This PDF is already unlocked with no password or permission restrictions. You can still re-save a normalized clean copy below, or switch to <strong>Protect / Lock PDF</strong> to test adding a lock.
                 </div>
               )}
 
               {(encInfo?.status === 'user-password-required' || encInfo?.status === 'unknown') && (
                 <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                  <label className="block text-xs font-medium text-[#1f2328] mb-1.5">
                     Document Open Password
                   </label>
                   <div className="relative">
-                    <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                    <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#58635b]" />
                     <input
                       type={showPw ? 'text' : 'password'}
                       value={password}
@@ -322,12 +322,12 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                         if (e.key === 'Enter') handleUnlock();
                       }}
                       placeholder="Enter PDF password to decrypt..."
-                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 py-2.5 pl-10 pr-10 text-sm text-zinc-100 outline-none focus:border-orange-500"
+                      className="w-full rounded-[6px] border border-[#b6bfb8] bg-white py-2.5 pl-10 pr-10 text-sm text-black outline-none focus:border-[#08872b]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPw((s) => !s)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#58635b] hover:text-[#1f2328]"
                     >
                       {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -336,7 +336,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
               )}
 
               {error && (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
+                <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
                   {error}
                 </div>
               )}
@@ -345,7 +345,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                 <button
                   onClick={handleUnlock}
                   disabled={busy || inspecting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-600/20 hover:bg-orange-500 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-[6px] bg-[#08872b] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0d6731] disabled:opacity-50"
                 >
                   <Unlock className="h-4 w-4" />
                   {busy && !fallbackProgress
@@ -359,7 +359,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                   <button
                     onClick={handleRasterFallback}
                     disabled={busy || inspecting}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-800 px-3.5 py-2.5 text-xs font-medium text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#f0f0f0] px-3.5 py-2.5 text-xs font-medium text-[#1f2328] ring-1 ring-[#d2d9d4] hover:bg-[#e4e7e5] disabled:opacity-50"
                     title="Fallback for malformed PDFs: re-render pages into a fresh unrestricted PDF"
                   >
                     {fallbackProgress || 'Fallback: Rebuild Clean PDF'}
@@ -370,7 +370,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowRawDetails((s) => !s)}
-                    className="ml-auto text-xs text-zinc-400 underline hover:text-zinc-200"
+                    className="ml-auto text-xs text-[#58635b] underline hover:text-[#1f2328]"
                   >
                     {showRawDetails ? 'Hide' : 'Show'} QPDF Inspection Details
                   </button>
@@ -378,15 +378,15 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
               </div>
 
               {showRawDetails && encInfo?.rawDetails && (
-                <pre className="max-h-48 overflow-auto rounded-xl border border-zinc-800 bg-zinc-950 p-3 font-mono text-[11px] text-zinc-400">
+                <pre className="max-h-48 overflow-auto rounded-[6px] border border-[#d2d9d4] bg-white p-3 font-mono text-[11px] text-[#58635b]">
                   {encInfo.rawDetails}
                 </pre>
               )}
 
               {unlockResult && (
-                <div className="space-y-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+                <div className="space-y-3 rounded-[6px] border border-[#08872b]/40 bg-[#ebf9f4] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#0d6731]">
                       <CheckCircle2 className="h-4 w-4" />
                       <span>
                         PDF Unlocked ({unlockResult.method === 'qpdf-lossless' ? 'Lossless QPDF' : 'Raster Rebuild'}) ·{' '}
@@ -395,20 +395,20 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                     </div>
                   </div>
                   {unlockResult.warnings && (
-                    <p className="text-[11px] text-amber-300/90 font-mono">
+                    <p className="text-[11px] text-amber-800 font-mono">
                       QPDF Note: {unlockResult.warnings}
                     </p>
                   )}
                   <div className="flex flex-wrap gap-2.5">
                     <button
                       onClick={() => downloadPdfBytes(unlockResult.bytes, outUnlockName)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#08872b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0d6731]"
                     >
                       <Download className="h-3.5 w-3.5" /> Download Unlocked PDF
                     </button>
                     <button
                       onClick={() => onOpenResultInEditor(unlockResult.bytes, outUnlockName)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 px-4 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-700"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#f0f0f0] px-4 py-2 text-xs font-medium text-black hover:bg-[#e4e7e5]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" /> Open in Visual Editor
                     </button>
@@ -421,7 +421,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1">
+                  <label className="block text-xs text-[#58635b] mb-1">
                     Open Password (optional, leave blank for Permission Lock only)
                   </label>
                   <input
@@ -429,11 +429,11 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                     value={userPassword}
                     onChange={(e) => setUserPassword(e.target.value)}
                     placeholder="Optional user open password"
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 outline-none focus:border-orange-500"
+                    className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black outline-none focus:border-[#08872b]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-zinc-400 mb-1">
+                  <label className="block text-xs text-[#58635b] mb-1">
                     Owner / Permissions Password
                   </label>
                   <input
@@ -441,12 +441,12 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                     value={ownerPassword}
                     onChange={(e) => setOwnerPassword(e.target.value)}
                     placeholder="Owner password (e.g. owner123)"
-                    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 outline-none focus:border-orange-500"
+                    className="w-full rounded-[6px] border border-[#b6bfb8] bg-white px-3 py-2 text-xs text-black outline-none focus:border-[#08872b]"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 text-xs text-zinc-300">
+              <div className="flex flex-wrap gap-4 text-xs text-[#1f2328]">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -474,7 +474,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
               </div>
 
               {error && (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
+                <div className="rounded-[6px] border border-rose-300 bg-rose-50 p-3 text-xs text-rose-700">
                   {error}
                 </div>
               )}
@@ -482,21 +482,21 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
               <button
                 onClick={handleEncrypt}
                 disabled={busy}
-                className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-500 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[6px] bg-[#08872b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0d6731] disabled:opacity-50"
               >
                 <Lock className="h-4 w-4" />
                 {busy ? 'Encrypting via QPDF AES-256...' : 'Lock PDF with AES-256'}
               </button>
 
               {lockedBytes && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-                  <p className="text-xs font-medium text-emerald-300">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#08872b]/40 bg-[#ebf9f4] p-4">
+                  <p className="text-xs font-medium text-[#0d6731]">
                     AES-256 locked PDF ready ({formatBytes(lockedBytes.length)})
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <button
                       onClick={() => downloadPdfBytes(lockedBytes, outLockedName)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#08872b] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0d6731]"
                     >
                       <Download className="h-3.5 w-3.5" /> Download Locked PDF
                     </button>
@@ -506,7 +506,7 @@ export const UnlockPdfTool: React.FC<UnlockPdfToolProps> = ({
                         setPassword('');
                         setTargetFile({ name: outLockedName, bytes: lockedBytes });
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 px-3.5 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-700"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#f0f0f0] px-3.5 py-2 text-xs font-medium text-black hover:bg-[#e4e7e5]"
                     >
                       <Unlock className="h-3.5 w-3.5" /> Test Unlocking This File
                     </button>

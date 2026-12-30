@@ -41,11 +41,11 @@ export const Dropzone: React.FC<DropzoneProps> = ({
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
       onClick={() => inputRef.current?.click()}
-      className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all ${
+      className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-[8px] border border-dashed transition-colors ${
         dragging
-          ? 'border-orange-400 bg-orange-500/10 scale-[1.01]'
-          : 'border-zinc-700/80 bg-zinc-900/50 hover:border-orange-500/60 hover:bg-zinc-900/80'
-      } ${compact ? 'px-4 py-5' : 'px-8 py-14'}`}
+          ? 'border-[#08872b] bg-[#ebf9f4]'
+          : 'border-[#b6bfb8] bg-[#f2f5f3] hover:border-[#08872b] hover:bg-[#f9fbf9]'
+      } ${compact ? 'px-4 py-5' : 'px-6 py-12'}`}
     >
       <input
         ref={inputRef}
@@ -62,16 +62,16 @@ export const Dropzone: React.FC<DropzoneProps> = ({
         }}
       />
       <div
-        className={`flex items-center justify-center rounded-2xl bg-orange-500/15 text-orange-400 ring-1 ring-orange-500/30 transition-transform group-hover:scale-105 ${
-          compact ? 'h-10 w-10 mb-2.5' : 'h-14 w-14 mb-4'
+        className={`flex items-center justify-center rounded-[12px] bg-[#ebf9f4] text-[#08872b] transition-transform group-hover:scale-105 ${
+          compact ? 'h-10 w-10 mb-2.5' : 'h-12 w-12 mb-4'
         }`}
       >
-        <FileUp className={compact ? 'h-5 w-5' : 'h-7 w-7'} />
+        <FileUp className={compact ? 'h-5 w-5' : 'h-6 w-6'} />
       </div>
-      <p className={`font-semibold text-zinc-100 ${compact ? 'text-sm' : 'text-lg'}`}>
+      <p className={`font-medium text-black ${compact ? 'text-sm' : 'text-[18px]'}`}>
         {title}
       </p>
-      <p className={`mt-1 text-center text-zinc-400 max-w-md ${compact ? 'text-xs' : 'text-sm'}`}>
+      <p className={`mt-1 text-center text-[#58635b] max-w-md ${compact ? 'text-xs' : 'text-sm'}`}>
         {subtitle}
       </p>
 
@@ -82,9 +82,9 @@ export const Dropzone: React.FC<DropzoneProps> = ({
             e.stopPropagation();
             onLoadSample();
           }}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-zinc-800 px-3.5 py-2 text-xs font-medium text-zinc-200 ring-1 ring-zinc-700 transition hover:bg-zinc-700 hover:text-white"
+          className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-xs font-medium text-black transition hover:bg-[#e4e7e5]"
         >
-          <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+          <Sparkles className="h-3.5 w-3.5 text-[#08872b]" />
           Load Interactive 3-Page Sample PDF
         </button>
       )}

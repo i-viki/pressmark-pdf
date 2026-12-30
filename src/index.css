@@ -1,9 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-script: "Caveat", cursive;
+}
+
+:root {
+  --gh-primary: #08872b;
+  --gh-primary-deep: #0d6731;
+  --gh-primary-bright: #5fed83;
+  --gh-quote-green: #23ea57;
+  --gh-primary-wash: #ebf9f4;
+  --gh-primary-wash-dark: #0d3024;
+  --gh-link: #0055d5;
+  --gh-link-dark: #a2daff;
+  --gh-canvas: #ffffff;
+  --gh-surface-soft: #f2f5f3;
+  --gh-surface-pill: #f9fbf9;
+  --gh-grid-line: #e7ebe9;
+  --gh-control-fill: #f0f0f0;
+  --gh-control-fill-soft: #e4e7e5;
+  --gh-control-fill-tier: #d6d8d6;
+  --gh-surface-dark: #000000;
+  --gh-surface-dark-raised: #0f1511;
+  --gh-control-fill-dark: #1f1f1f;
+  --gh-hairline: #d2d9d4;
+  --gh-hairline-soft: #e4ebe6;
+  --gh-hairline-strong: #b6bfb8;
+  --gh-hairline-dark: #191f1b;
+  --gh-hairline-dark-strong: #353d37;
+  --gh-ink: #000000;
+  --gh-ink-body: #1f2328;
+  --gh-ink-muted: #58635b;
+  --gh-ink-inverse: #ffffff;
+  --gh-ink-inverse-soft: #f0f6fc;
+  --gh-ink-inverse-muted: #a4aea6;
+  --gh-info-wash: #deebf4;
 }
 
 @layer base {
@@ -14,10 +47,29 @@
     margin: 0;
     padding: 0;
     font-family: var(--font-sans);
+    background-color: var(--gh-canvas);
+    color: var(--gh-ink-body);
   }
 }
 
-/* Studio subtle scrollbars */
+/* Engineering graph-paper background for product trays & studio canvas */
+.bg-graph-paper {
+  background-color: var(--gh-surface-soft);
+  background-image:
+    linear-gradient(to right, var(--gh-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gh-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-graph-paper-dark {
+  background-color: var(--gh-surface-dark);
+  background-image:
+    linear-gradient(to right, var(--gh-hairline-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gh-hairline-dark) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle engineering scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -28,21 +80,22 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.35);
+  background: rgba(88, 99, 91, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.6);
+  background: rgba(88, 99, 91, 0.5);
 }
 
-/* Checkerboard for transparent previews */
+/* Checkerboard for transparent image previews */
 .bg-checkerboard {
+  background-color: #f9fbf9;
   background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%);
+    linear-gradient(45deg, #e7ebe9 25%, transparent 25%),
+    linear-gradient(-45deg, #e7ebe9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7ebe9 75%),
+    linear-gradient(-45deg, transparent 75%, #e7ebe9 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }

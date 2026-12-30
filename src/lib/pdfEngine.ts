@@ -140,7 +140,7 @@ export async function createSamplePdf(): Promise<Uint8Array> {
       badge: 'PAGE 01 · OVERVIEW',
       title: 'Quarterly Product & Architecture Brief',
       subtitle: 'Prepared for Engineering & Design Review · Client-Side Studio Demo',
-      accent: rgb(0.88, 0.32, 0.14),
+      accent: rgb(0.03, 0.53, 0.17),
       bullets: [
         '100% private in-browser PDF manipulation powered by pdf-lib & PDF.js.',
         'Merge multiple documents, split by custom ranges, and reorder pages visually.',

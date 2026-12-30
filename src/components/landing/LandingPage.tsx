@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
-  ArrowRight,
-  Check,
+  ChevronRight,
   Combine,
   Cpu,
   ExternalLink,
@@ -45,22 +44,22 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     category: 'Visual Studio',
     title: 'Visual PDF Editor',
     description:
-      'Add inline text boxes, freehand pen, highlighter, shapes, whiteout redaction, stamps, images, and drawn/typed signatures.',
-    badge: 'Flagship',
+      'Add inline text boxes, freehand pen, highlighter, shapes, whiteout redaction, stamps, images, and drawn or typed signatures.',
+    badge: 'Studio',
     icon: PenTool,
   },
   {
     id: 'unlock',
-    category: 'Security & QPDF',
+    category: 'QPDF WASM',
     title: 'Unlock / Lock PDF',
     description:
-      'Losslessly strip owner permission locks (print/copy/edit blocks), decrypt password PDFs, or encrypt with AES-256 via QPDF 12.4 WASM.',
-    badge: 'WASM',
+      'Losslessly strip owner permission locks (print/copy/edit blocks), decrypt password PDFs, or encrypt with AES-256 via QPDF 12.4.',
+    badge: 'AES-256',
     icon: Unlock,
   },
   {
     id: 'merge',
-    category: 'Pages & Files',
+    category: 'Pages',
     title: 'Merge PDFs',
     description:
       'Combine multiple PDFs in custom order, pick specific page ranges per file, and insert optional blank separator pages.',
@@ -68,7 +67,7 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
   },
   {
     id: 'split',
-    category: 'Pages & Files',
+    category: 'Pages',
     title: 'Split & Extract',
     description:
       'Click thumbnails or enter page ranges, chunk every N pages, or burst an entire PDF into individual files bundled as a ZIP.',
@@ -76,10 +75,10 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
   },
   {
     id: 'organize',
-    category: 'Pages & Files',
+    category: 'Pages',
     title: 'Rotate & Reorder',
     description:
-      'Drag-and-drop page cards, rotate individual or all pages 90°/180°, duplicate, reverse order, delete, or add blank pages.',
+      'Reorder page cards, rotate individual or all pages 90°/180°, duplicate, reverse order, delete, or insert blank pages.',
     icon: RotateCw,
   },
   {
@@ -87,7 +86,7 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     category: 'Optimize',
     title: 'Compress & Optimize',
     description:
-      'Shrink oversized PDFs with lossless object-stream optimization or tunable DPI scale, JPEG quality, and grayscale archival presets.',
+      'Shrink oversized PDFs with lossless object-stream optimization or tunable DPI scale, JPEG quality, and grayscale presets.',
     icon: Minimize2,
   },
   {
@@ -103,20 +102,20 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     category: 'Convert',
     title: 'Images to PDF',
     description:
-      'Compile PNG, JPG, and WebP scans into a clean multi-page PDF with A4, US Letter, or fit-to-image sizing and custom margins.',
+      'Compile PNG, JPG, and WebP scans into a clean multi-page PDF with A4, US Letter, or fit-to-image sizing and margins.',
     icon: FileImage,
   },
   {
     id: 'watermark',
-    category: 'Stamp & Print',
+    category: 'Stamp',
     title: 'Watermarks & Page #',
     description:
-      'Apply centered, diagonal, or 3×4 tiled watermarks and dynamic page numbering (Page X of Y) in six header/footer positions.',
+      'Apply centered, diagonal, or 3x4 tiled text watermarks and dynamic page numbering (Page X of Y) in six positions.',
     icon: Stamp,
   },
   {
     id: 'protect-meta',
-    category: 'Privacy & Layout',
+    category: 'Metadata',
     title: 'Metadata, Flatten & Crop',
     description:
       'Inspect or strip identifying Author/Producer metadata, flatten AcroForm fields, and trim page margins visually.',
@@ -127,7 +126,7 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
     category: 'Inspect',
     title: 'Extract & Search Text',
     description:
-      'Extract selectable text page-by-page, search across the entire document, copy snippets, or export as .TXT, .MD, or .JSON.',
+      'Extract selectable text page-by-page, search across the document, copy snippets, or export as .TXT, .MD, or .JSON.',
     icon: FileText,
   },
 ];
@@ -135,21 +134,31 @@ const TOOL_SHOWCASE: ToolShowcaseItem[] = [
 const FAQS = [
   {
     q: 'Are my PDFs ever uploaded to a server?',
-    a: 'Never. Every operation (rendering, merging, compression, OCR-free text extraction, and QPDF decryption) executes locally inside your browser using JavaScript and WebAssembly Workers.',
+    a: 'Never. Rendering, merging, compression, text extraction, and QPDF decryption all execute locally inside your browser using JavaScript and WebAssembly Workers.',
   },
   {
     q: 'How does Unlock PDF work without losing quality?',
-    a: 'Pressmark runs upstream QPDF 12.4.3 compiled to WebAssembly. Removing owner permission restrictions or decrypting with a known open password preserves all vectors, fonts, and selectable text losslessly.',
+    a: 'Pressmark runs upstream QPDF 12.4.3 compiled to WebAssembly. Removing owner permission restrictions or decrypting with a known open password preserves vectors, fonts, and text losslessly.',
   },
   {
     q: 'Are there file size limits, watermarks, or sign-up gates?',
     a: 'No accounts, no paywalls, no artificial page caps, and zero Pressmark watermarks added to your exported documents.',
   },
   {
-    q: 'Does it work offline once loaded?',
-    a: 'Yes. PDF.js and QPDF WASM assets are bundled directly with the app so all core tools operate without needing external API calls.',
+    q: 'Does it work on mobile and offline once loaded?',
+    a: 'Yes. PDF.js and QPDF WASM assets are bundled directly with the app, and the studio adapts with mobile page controls, fit-to-width zoom, and touch drawing support.',
   },
 ];
+
+const EyebrowLabel: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
+  <div className="inline-flex items-center gap-1.5 font-mono text-[13px] font-medium uppercase tracking-[0.04em]">
+    <span className={dark ? 'text-[#f0f6fc]' : 'text-[#1f2328]'}>{text}</span>
+    <span
+      aria-hidden="true"
+      className={`inline-block h-[14px] w-[9px] ${dark ? 'bg-[#5fed83]' : 'bg-[#08872b]'}`}
+    />
+  </div>
+);
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   activePdf,
@@ -170,7 +179,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+    <div className="min-h-screen bg-white text-[#1f2328]">
       <input
         ref={fileInputRef}
         type="file"
@@ -183,206 +192,219 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         }}
       />
 
-      {/* Sticky Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 ring-1 ring-zinc-800">
-              <svg viewBox="0 0 64 64" fill="none" className="h-6 w-6">
-                <path
-                  d="M16 12C16 10.8954 16.8954 10 18 10H38L48 20V52C48 53.1046 47.1046 54 46 54H18C16.8954 54 16 53.1046 16 52V12Z"
-                  fill="#FAFAFA"
-                />
-                <path
-                  d="M38 10L48 20H40C38.8954 20 38 19.1046 38 18V10Z"
-                  fill="#D4D4D8"
-                />
-                <rect x="22" y="27" width="15" height="4.5" rx="1.5" fill="#EA580C" />
-                <rect x="22" y="35" width="20" height="3" rx="1.5" fill="#27272A" />
-                <rect x="22" y="41" width="13" height="3" rx="1.5" fill="#71717A" />
-              </svg>
-            </div>
+      {/* Light Header (68px, hairline-soft bottom rule) */}
+      <header className="sticky top-0 z-40 h-[68px] border-b border-[#e4ebe6] bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-4 sm:px-6">
+          <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5">
-              <span className="text-base font-bold tracking-tight text-zinc-100">Pressmark</span>
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400 ring-1 ring-emerald-500/20">
-                <Lock className="h-3 w-3" /> Client-Side
-              </span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f2f5f3]">
+                <svg viewBox="0 0 64 64" fill="none" className="h-5 w-5">
+                  <path
+                    d="M16 12C16 10.8954 16.8954 10 18 10H38L48 20V52C48 53.1046 47.1046 54 46 54H18C16.8954 54 16 53.1046 16 52V12Z"
+                    fill="#FFFFFF"
+                    stroke="#1F2328"
+                    strokeWidth="2.5"
+                  />
+                  <path
+                    d="M38 10L48 20H40C38.8954 20 38 19.1046 38 18V10Z"
+                    fill="#D2D9D4"
+                  />
+                  <rect x="22" y="27" width="15" height="4.5" rx="1" fill="#08872B" />
+                  <rect x="22" y="35" width="20" height="3" rx="1" fill="#1F2328" />
+                  <rect x="22" y="41" width="13" height="3" rx="1" fill="#58635B" />
+                </svg>
+              </div>
+              <span className="text-[16px] font-medium tracking-tight text-black">Pressmark</span>
             </div>
+
+            <nav className="hidden md:flex items-center gap-5 text-[14px] text-[#1f2328]">
+              <a href="#tools" className="hover:text-[#08872b] transition-colors">
+                All Tools
+              </a>
+              <a href="#architecture" className="hover:text-[#08872b] transition-colors">
+                Engine
+              </a>
+              <a href="#faq" className="hover:text-[#08872b] transition-colors">
+                FAQ
+              </a>
+              <a
+                href="https://github.com/i-viki/pressmark-pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#0055d5] transition-colors"
+              >
+                GitHub <ExternalLink className="h-3 w-3 text-[#58635b]" />
+              </a>
+            </nav>
           </div>
 
-          <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
-            <a href="#tools" className="transition hover:text-zinc-100">
-              All Tools
-            </a>
-            <a href="#architecture" className="transition hover:text-zinc-100">
-              Privacy &amp; Engine
-            </a>
-            <a href="#faq" className="transition hover:text-zinc-100">
-              FAQ
-            </a>
-            <a
-              href="https://github.com/i-viki/pressmark-pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition hover:text-zinc-100"
-            >
-              GitHub <ExternalLink className="h-3 w-3" />
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               onClick={onLoadSampleAndEnter}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-200 ring-1 ring-zinc-800 transition hover:bg-zinc-800"
+              className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-[14px] font-medium text-black transition hover:bg-[#e4e7e5]"
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              Try Sample PDF
+              <Sparkles className="h-3.5 w-3.5 text-[#08872b]" />
+              Try Sample
             </button>
             <button
               onClick={() => onEnterStudio('editor')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-orange-600/20 transition hover:bg-orange-500"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[6px] bg-[#08872b] px-3.5 text-[14px] font-medium text-white transition hover:bg-[#0d6731]"
             >
               <span>{activePdf ? 'Resume Studio' : 'Open Studio'}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-zinc-800/80">
-        {/* Subtle technical grid background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.18]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(113,113,122,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(113,113,122,0.22) 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-1/4 h-80 w-80 rounded-full bg-orange-600/15 blur-3xl"
-        />
-
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-24">
-          {/* Left Copy & Instant Dropzone */}
-          <div className="space-y-7 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1.5 text-xs text-zinc-300">
-              <span className="h-2 w-2 rounded-full bg-orange-500" />
-              <span>QPDF 12.4.3 WASM + PDF.js · Zero Uploads · Open Source</span>
-            </div>
-
-            <div className="space-y-4">
-              <h1 className="text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:text-[54px] lg:leading-[1.06]">
-                Edit, unlock, merge, and compress PDFs,{' '}
-                <span className="text-orange-500">100% in your browser.</span>
-              </h1>
-              <p className="max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-                Pressmark is a private, desktop-grade PDF workbench. Annotate pages, place signatures, strip permission locks losslessly, convert to high-DPI images, and export cleanly with zero server round-trips.
-              </p>
-            </div>
-
-            {/* Interactive Dropzone CTA */}
-            <div
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragging(true);
-              }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={handleDrop}
-              className={`rounded-2xl border-2 border-dashed p-5 transition ${
-                dragging
-                  ? 'border-orange-500 bg-orange-500/10'
-                  : 'border-zinc-800 bg-zinc-900/75 hover:border-zinc-700'
-              }`}
+      {/* Hairline-Framed Light Column (1280px) */}
+      <div className="mx-auto max-w-[1280px] border-x border-[#e4ebe6]">
+        {/* Hero Section */}
+        <section className="border-b border-[#e4ebe6] bg-white px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+          <div className="mx-auto max-w-4xl space-y-6">
+            {/* Eyebrow Pill */}
+            <button
+              type="button"
+              onClick={() => onEnterStudio('unlock')}
+              className="inline-flex h-[44px] items-center gap-2.5 rounded-full border border-[#e4ebe6] bg-[#f9fbf9] px-2 pr-2.5 text-left transition hover:border-[#b6bfb8]"
             >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-1">
-                  <p className="text-sm font-semibold text-zinc-100">
-                    Drop a PDF file here to start editing immediately
-                  </p>
-                  <p className="text-xs text-zinc-400">
-                    Processed locally in memory &amp; WebAssembly Workers. Nothing leaves your device.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-orange-600/20 transition hover:bg-orange-500"
-                  >
-                    <FileUp className="h-4 w-4" />
-                    Choose PDF
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onLoadSampleAndEnter}
-                    className="inline-flex items-center gap-2 rounded-xl bg-zinc-800 px-4 py-2.5 text-xs font-semibold text-zinc-100 ring-1 ring-zinc-700 transition hover:bg-zinc-700"
-                  >
-                    <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-                    Try Sample
-                  </button>
-                </div>
-              </div>
-            </div>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ebf9f4] text-[#08872b]">
+                <Lock className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-[13px] sm:text-[14px] text-black">
+                100% client-side PDF studio powered by QPDF 12.4 WASM
+              </span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#e4ebe6] bg-white text-[#0055d5]">
+                <ChevronRight className="h-3.5 w-3.5" />
+              </span>
+            </button>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-400">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-emerald-400" /> No sign-up or watermarks
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-emerald-400" /> Lossless QPDF AES-256 unlock
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-emerald-400" /> 11 integrated PDF tools
-              </span>
+            {/* Display Hero Headline */}
+            <h1 className="text-[36px] font-[450] leading-[1.1] tracking-normal text-black sm:text-[48px] lg:text-[56px]">
+              Edit, unlock, merge, and compress PDFs right in your browser
+            </h1>
+
+            <p className="max-w-2xl text-[17px] leading-[1.5] text-[#58635b] sm:text-[18px]">
+              Annotate pages, place signatures, strip permission locks losslessly, convert to crisp images, and export clean PDFs with zero server uploads.
+            </p>
+
+            {/* Hero Form-Style Dropzone & Primary/Secondary CTAs */}
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-stretch">
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={handleDrop}
+                className={`flex flex-1 flex-col gap-2 rounded-[8px] border p-1 sm:flex-row sm:items-center sm:justify-between transition ${
+                  dragging
+                    ? 'border-[#08872b] bg-[#ebf9f4]'
+                    : 'border-[#d2d9d4] bg-[#f0f0f0]'
+                }`}
+              >
+                <span className="px-3 py-2 text-[14px] text-[#58635b]">
+                  Drop a PDF anywhere here, or select a file locally
+                </span>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex h-[43px] shrink-0 items-center justify-center gap-2 rounded-[6px] bg-[#08872b] px-5 text-[16px] font-medium text-white transition hover:bg-[#0d6731]"
+                >
+                  <FileUp className="h-4 w-4" />
+                  Choose PDF
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={onLoadSampleAndEnter}
+                className="inline-flex h-[53px] shrink-0 items-center justify-center gap-2 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-5 text-[16px] font-medium text-black transition hover:bg-[#e4e7e5]"
+              >
+                <Sparkles className="h-4 w-4 text-[#08872b]" />
+                Try 3-page sample
+              </button>
             </div>
           </div>
+        </section>
 
-          {/* Right Swiss Studio Preview Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4 shadow-2xl">
-              {/* Mock window header */}
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
-                  <span className="ml-2 font-mono text-[11px] text-zinc-400">
-                    quarterly-brief.pdf · 3 pages
-                  </span>
-                </div>
-                <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
-                  LOCAL WORKER
+        {/* Segmented Multi-Color Divider Rule */}
+        <div className="grid h-1 grid-cols-4">
+          <div className="bg-[#0055d5]" />
+          <div className="bg-[#08872b]" />
+          <div className="bg-[#5fed83]" />
+          <div className="bg-[#deebf4]" />
+        </div>
+
+        {/* Graph-Paper Product Tray Band */}
+        <section className="bg-graph-paper border-b border-[#e4ebe6] px-4 py-10 sm:px-10 sm:py-14 lg:px-16">
+          <div className="border border-[#d2d9d4] bg-white">
+            {/* Tray Window Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4ebe6] bg-[#f9fbf9] px-4 py-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="h-3 w-1 bg-[#08872b]" />
+                <span className="font-mono text-[12px] font-medium text-[#1f2328]">
+                  pressmark-workspace / quarterly-brief.pdf
                 </span>
               </div>
+              <span className="font-mono text-[11px] uppercase text-[#08872b]">
+                LOCAL WORKER · 0 BYTES UPLOADED
+              </span>
+            </div>
 
-              {/* Mock paper sheet + floating telemetry */}
-              <div className="mt-4 grid gap-3">
-                <div className="relative overflow-hidden rounded-xl border border-zinc-700/80 bg-zinc-100 p-5 text-zinc-900 shadow-inner">
+            {/* Interactive Tray Grid */}
+            <div className="grid md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#e4ebe6]">
+              {/* Left Tool Rail Preview */}
+              <div className="md:col-span-3 bg-[#f2f5f3] p-4 space-y-1.5">
+                <p className="px-2 pb-1 font-mono text-[11px] font-medium uppercase text-[#58635b]">
+                  Tools
+                </p>
+                {[
+                  { id: 'editor' as ToolId, label: 'Visual PDF Editor', active: true },
+                  { id: 'unlock' as ToolId, label: 'Unlock / Lock PDF', active: false },
+                  { id: 'merge' as ToolId, label: 'Merge PDFs', active: false },
+                  { id: 'compress' as ToolId, label: 'Compress PDF', active: false },
+                  { id: 'pdf-to-img' as ToolId, label: 'PDF to Images', active: false },
+                ].map((row) => (
+                  <button
+                    key={row.id}
+                    type="button"
+                    onClick={() => onEnterStudio(row.id)}
+                    className={`flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] transition ${
+                      row.active
+                        ? 'border border-[#08872b]/30 bg-[#ebf9f4] font-medium text-[#0d6731]'
+                        : 'text-[#1f2328] hover:bg-white'
+                    }`}
+                  >
+                    <span>{row.label}</span>
+                    <ChevronRight className="h-3.5 w-3.5 text-[#58635b]" />
+                  </button>
+                ))}
+              </div>
+
+              {/* Center Document Canvas Preview */}
+              <div className="md:col-span-6 bg-graph-paper p-6 flex items-center justify-center">
+                <div className="w-full max-w-sm border border-[#d2d9d4] border-l-4 border-l-[#08872b] bg-white p-5">
                   <div className="flex items-center justify-between">
-                    <span className="rounded bg-orange-600 px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider text-white">
-                      PAGE 01 · PRESSMARK
+                    <span className="rounded-[4px] bg-[#ebf9f4] px-2 py-0.5 font-mono text-[10px] font-medium text-[#0d6731]">
+                      PAGE 01 / 03
                     </span>
-                    <span className="rounded border-2 border-emerald-600 px-2 py-0.5 font-mono text-[9px] font-bold tracking-widest text-emerald-700">
+                    <span className="rounded-[4px] border border-[#08872b] px-2 py-0.5 font-mono text-[10px] font-medium text-[#08872b]">
                       APPROVED
                     </span>
                   </div>
-                  <p className="mt-3 text-sm font-bold tracking-tight text-zinc-900">
+                  <p className="mt-3 text-[16px] font-medium text-black">
                     Architecture &amp; Sign-Off Sheet
                   </p>
-                  <div className="mt-2.5 space-y-1.5">
-                    <div className="h-2 w-11/12 rounded bg-zinc-300" />
-                    <div className="h-2 w-4/5 rounded bg-amber-300/80" />
-                    <div className="h-2 w-3/4 rounded bg-zinc-300" />
+                  <div className="mt-3 space-y-2">
+                    <div className="h-2 w-11/12 bg-[#e4ebe6]" />
+                    <div className="h-2 w-4/5 bg-[#deebf4]" />
+                    <div className="h-2 w-3/4 bg-[#e4ebe6]" />
                   </div>
-                  <div className="mt-4 flex items-end justify-between border-t border-zinc-300 pt-3">
+                  <div className="mt-5 flex items-end justify-between border-t border-[#e4ebe6] pt-3">
                     <div>
-                      <p className="text-[9px] font-mono uppercase text-zinc-500">Signature</p>
+                      <p className="font-mono text-[10px] uppercase text-[#58635b]">Signature</p>
                       <p
-                        className="text-xl font-semibold text-zinc-900"
+                        className="text-2xl text-black"
                         style={{ fontFamily: '"Caveat", cursive' }}
                       >
                         Jayavignesh
@@ -391,266 +413,264 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onEnterStudio('editor')}
-                      className="rounded-lg bg-zinc-900 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-orange-600 transition"
+                      className="inline-flex h-8 items-center rounded-[6px] bg-[#08872b] px-3 text-[13px] font-medium text-white hover:bg-[#0d6731]"
                     >
-                      Open in Editor →
+                      Edit in Studio
                     </button>
                   </div>
                 </div>
+              </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onEnterStudio('unlock')}
-                    className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3 text-left transition hover:border-orange-500/40"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-zinc-200">QPDF Unlock</span>
-                      <Unlock className="h-3.5 w-3.5 text-orange-400" />
-                    </div>
-                    <p className="mt-1 font-mono text-[10px] text-emerald-400">
-                      AES-256 · Lossless
+              {/* Right Telemetry Panel */}
+              <div className="md:col-span-3 bg-white p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-4">
+                  <div className="border-b border-[#e4ebe6] pb-3">
+                    <p className="font-mono text-[11px] uppercase text-[#58635b]">
+                      QPDF WASM Status
                     </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onEnterStudio('compress')}
-                    className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3 text-left transition hover:border-orange-500/40"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-zinc-200">Compress</span>
-                      <Minimize2 className="h-3.5 w-3.5 text-orange-400" />
-                    </div>
-                    <p className="mt-1 font-mono text-[10px] text-zinc-400">
-                      DPI + JPEG + Grayscale
+                    <p className="mt-1 font-mono text-[14px] font-medium text-[#08872b]">
+                      AES-256 Decrypt Ready
                     </p>
-                  </button>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] uppercase text-[#58635b]">
+                      Sample Export Size
+                    </p>
+                    <p className="mt-1 font-mono text-[22px] text-[#08872b]">4.77 KB</p>
+                    <p className="text-[12px] text-[#58635b]">
+                      Lossless object streams enabled
+                    </p>
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={onLoadSampleAndEnter}
+                  className="inline-flex h-8 w-full items-center justify-center rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-[13px] font-medium text-black hover:bg-[#e4e7e5]"
+                >
+                  Open Sample PDF
+                </button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Metrics / Trust Strip */}
-      <section className="border-b border-zinc-800/80 bg-zinc-900/40">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
+        {/* Stat Strip (stat-cell style) */}
+        <section className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-[#e4ebe6] border-b border-[#e4ebe6] bg-white">
           {[
-            { value: '11 Tools', label: 'Unified PDF workspace' },
-            { value: '0 Bytes', label: 'Uploaded to any server' },
-            { value: 'QPDF 12.4', label: 'Native WASM decryption' },
-            { value: '100% Free', label: 'No watermarks or limits' },
+            { value: '11 Tools', label: 'Integrated PDF workflows' },
+            { value: '0 Bytes', label: 'Sent to external servers' },
+            { value: 'QPDF 12.4', label: 'WebAssembly crypto core' },
+            { value: '100% Free', label: 'No watermarks or accounts' },
           ].map((stat) => (
-            <div key={stat.label} className="space-y-1">
-              <p className="font-mono text-xl font-bold text-zinc-100 sm:text-2xl">{stat.value}</p>
-              <p className="text-xs text-zinc-400">{stat.label}</p>
+            <div key={stat.label} className="p-6">
+              <p className="font-mono text-[24px] sm:text-[28px] font-normal leading-tight text-[#08872b]">
+                {stat.value}
+              </p>
+              <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.02em] text-[#58635b]">
+                {stat.label}
+              </p>
             </div>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* All Tools Bento Grid */}
-      <section id="tools" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div className="space-y-2">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-orange-400">
-              Complete Toolkit
-            </p>
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
-              Every PDF workflow in one keyboard-ready studio
-            </h2>
-          </div>
-          <button
-            onClick={() => onEnterStudio('editor')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-400 hover:text-orange-300"
-          >
-            Launch Workspace <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TOOL_SHOWCASE.map((item) => {
-            const Icon = item.icon;
-            return (
+        {/* All Tools Hairline Cell Grid */}
+        <section id="tools" className="bg-white">
+          <div className="border-b border-[#e4ebe6] px-5 py-12 sm:px-10 lg:px-16">
+            <EyebrowLabel text="TOOLS & WORKFLOWS" />
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="text-[28px] font-[440] leading-[1.2] text-black sm:text-[40px]">
+                Every PDF tool in one hairline workspace
+              </h2>
               <button
-                key={item.id}
                 type="button"
-                onClick={() => onEnterStudio(item.id)}
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 text-left transition hover:-translate-y-0.5 hover:border-orange-500/50 hover:bg-zinc-900"
+                onClick={() => onEnterStudio('editor')}
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 text-[14px] font-medium text-black hover:bg-[#e4e7e5]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-950 text-orange-400 ring-1 ring-zinc-800 transition group-hover:bg-orange-600/15 group-hover:ring-orange-500/40">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      {item.badge && (
-                        <span className="rounded-full bg-orange-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-orange-300 ring-1 ring-orange-500/30">
-                          {item.badge}
-                        </span>
-                      )}
-                      <span className="text-[11px] font-mono text-zinc-500">{item.category}</span>
-                    </div>
-                  </div>
-                  <h3 className="mt-4 text-base font-semibold text-zinc-100 group-hover:text-orange-300 transition">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex items-center gap-1 text-xs font-medium text-zinc-400 group-hover:text-orange-400">
-                  <span>Open tool</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </div>
+                Launch Studio
               </button>
-            );
-          })}
-        </div>
-      </section>
+            </div>
+          </div>
 
-      {/* Architecture / Privacy Pillars */}
-      <section
-        id="architecture"
-        className="border-y border-zinc-800/80 bg-zinc-900/35 py-16 lg:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl space-y-2 mb-10">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-orange-400">
-              Client-Side Architecture
-            </p>
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
-              Built like a native desktop app, delivered as a static web bundle
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-b border-[#e4ebe6]">
+            {TOOL_SHOWCASE.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onEnterStudio(item.id)}
+                  className="group flex flex-col justify-between border-b border-r border-[#e4ebe6] bg-white p-7 sm:p-8 text-left transition hover:bg-[#f9fbf9]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#ebf9f4] text-[#08872b]">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {item.badge && (
+                          <span className="rounded-[4px] bg-[#ebf9f4] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0d6731]">
+                            {item.badge}
+                          </span>
+                        )}
+                        <span className="font-mono text-[12px] uppercase text-[#58635b]">
+                          {item.category}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h3 className="mt-5 text-[22px] font-[480] leading-[1.35] text-black">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-[1.55] text-[#58635b]">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#b6bfb8] bg-white text-[#0055d5] transition group-hover:border-[#0055d5]">
+                      <ChevronRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Dark Architecture / Engine Band (matches DESIGN-github.md dark product theme) */}
+        <section id="architecture" className="bg-black text-white">
+          <div className="border-b border-[#191f1b] px-5 py-14 sm:px-10 lg:px-16">
+            <EyebrowLabel text="CLIENT-SIDE ARCHITECTURE" dark />
+            <h2 className="mt-3 max-w-3xl text-[28px] font-[450] leading-[1.2] text-white sm:text-[40px]">
+              Engineering-grade PDF processing that never leaves your machine
             </h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-6 space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#191f1b] border-b border-[#191f1b]">
+            <div className="p-8 sm:p-10 space-y-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#0d3024] text-[#5fed83]">
                 <HardDrive className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-semibold text-zinc-100">Zero Server Exposure</h3>
-              <p className="text-xs leading-relaxed text-zinc-400">
-                Contracts, tax forms, and confidential reports stay strictly inside your browser tab memory. Inspect network requests anytime: zero document bytes leave your machine.
+              <h3 className="text-[22px] font-[480] text-white">Zero Server Exposure</h3>
+              <p className="text-[15px] leading-[1.55] text-[#a4aea6]">
+                Contracts, tax forms, and confidential reports stay strictly inside browser memory. Inspect network traffic anytime: zero document bytes leave your device.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-6 space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400 ring-1 ring-orange-500/20">
+            <div className="p-8 sm:p-10 space-y-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#0d3024] text-[#5fed83]">
                 <Cpu className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-semibold text-zinc-100">
-                WebAssembly Worker Engine
-              </h3>
-              <p className="text-xs leading-relaxed text-zinc-400">
-                Heavy cryptography runs in an isolated Web Worker using QPDF 12.4.3 WASM alongside PDF.js Workers, keeping canvas panning, zooming, and annotations responsive.
+              <h3 className="text-[22px] font-[480] text-white">WebAssembly Worker Core</h3>
+              <p className="text-[15px] leading-[1.55] text-[#a4aea6]">
+                Encryption and decryption run inside an isolated Web Worker via QPDF 12.4.3 WASM alongside PDF.js Workers so the editor stays responsive.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-6 space-y-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 ring-1 ring-sky-500/20">
+            <div className="p-8 sm:p-10 space-y-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#0d3024] text-[#5fed83]">
                 <Sparkles className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-semibold text-zinc-100">
-                Non-Destructive Cross-Tool Flow
-              </h3>
-              <p className="text-xs leading-relaxed text-zinc-400">
-                Unlock a restricted PDF, merge it with another file, rotate pages, add a signature, and compress the output, all in one shared workspace without re-uploading.
+              <h3 className="text-[22px] font-[480] text-white">Unified Document State</h3>
+              <p className="text-[15px] leading-[1.55] text-[#a4aea6]">
+                Unlock a locked PDF, merge it with another file, rotate pages, add a signature, and compress the output inside one continuous session.
               </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-        <div className="max-w-2xl space-y-2 mb-10">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-orange-400">
-            FAQ
-          </p>
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
-            Common questions
-          </h2>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {FAQS.map((item) => (
-            <div
-              key={item.q}
-              className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 space-y-2"
-            >
-              <h3 className="text-sm font-semibold text-zinc-100">{item.q}</h3>
-              <p className="text-xs leading-relaxed text-zinc-400">{item.a}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom CTA Banner */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-7 sm:flex-row sm:items-center">
-          <div className="space-y-1.5">
-            <h3 className="text-lg font-bold text-zinc-100">Ready to work on a PDF?</h3>
-            <p className="text-xs text-zinc-400">
-              Open the studio with your own document or test every tool with the built-in 3-page sample.
+          {/* Dark Raised CTA Banner */}
+          <div className="bg-[#0f1511] px-5 py-16 text-center sm:px-10 lg:py-20">
+            <p className="mx-auto max-w-2xl font-mono text-[22px] leading-[1.45] tracking-[-0.02em] text-white sm:text-[28px]">
+              <span className="text-[#23ea57]">100% private</span> by architecture. Zero uploads, zero queues, instant PDF exports.
             </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => onEnterStudio('editor')}
+                className="inline-flex h-[43px] items-center rounded-[6px] bg-[#08872b] px-5 text-[16px] font-medium text-white transition hover:bg-[#0d6731]"
+              >
+                Open Pressmark Studio
+              </button>
+              <button
+                type="button"
+                onClick={onLoadSampleAndEnter}
+                className="inline-flex h-[43px] items-center rounded-[6px] border border-[#353d37] bg-[#1f1f1f] px-5 text-[16px] font-medium text-white transition hover:bg-[#2a312c]"
+              >
+                Launch with Sample PDF
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={onLoadSampleAndEnter}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-800 px-4 py-2.5 text-xs font-semibold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              Try Sample PDF
-            </button>
-            <button
-              onClick={() => onEnterStudio('editor')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-orange-600/20 hover:bg-orange-500"
-            >
-              Launch Pressmark Studio
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer with Developer Attribution */}
-      <footer className="border-t border-zinc-800/80 bg-zinc-950 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-center gap-3 text-xs text-zinc-400">
-            <span className="font-semibold text-zinc-200">Pressmark</span>
-            <span>·</span>
-            <span>
-              Built by <span className="font-semibold text-zinc-200">Jayavignesh</span>
-            </span>
+        {/* FAQ Hairline Grid */}
+        <section id="faq" className="bg-white">
+          <div className="border-b border-[#e4ebe6] px-5 py-12 sm:px-10 lg:px-16">
+            <EyebrowLabel text="FAQ" />
+            <h2 className="mt-3 text-[28px] font-[440] text-black sm:text-[34px]">
+              Frequently asked questions
+            </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <a
-              href="https://jayavignesh.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-zinc-300 ring-1 ring-zinc-800 transition hover:text-orange-300 hover:ring-orange-500/40"
-            >
-              <Globe className="h-3.5 w-3.5 text-orange-400" />
-              jayavignesh.dev
-            </a>
-            <a
-              href="https://www.linkedin.com/in/jayavigneshj/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-zinc-300 ring-1 ring-zinc-800 transition hover:text-sky-300 hover:ring-sky-500/40"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/i-viki/pressmark-pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-zinc-300 ring-1 ring-zinc-800 transition hover:text-zinc-100 hover:ring-zinc-700"
-            >
-              GitHub <ExternalLink className="h-3 w-3" />
-            </a>
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {FAQS.map((item) => (
+              <div
+                key={item.q}
+                className="border-b border-r border-[#e4ebe6] p-7 sm:p-8 space-y-2"
+              >
+                <h3 className="text-[20px] font-[450] leading-[1.3] text-black">{item.q}</h3>
+                <p className="text-[15px] leading-[1.55] text-[#58635b]">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Light Footer with 2px Deep Green Top Rule */}
+      <footer className="border-t-2 border-[#0d6731] bg-[#f2f5f3] text-[#1f2328]">
+        <div className="mx-auto max-w-[1280px] border-x border-[#e4ebe6] px-5 py-10 sm:px-10">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <p className="font-mono text-[13px] font-medium uppercase text-[#58635b]">
+                DEVELOPER
+              </p>
+              <p className="text-[16px] font-medium text-black">
+                Built by Jayavignesh
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 text-[14px]">
+              <a
+                href="https://jayavignesh.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-white px-3 font-medium text-[#0055d5] hover:border-[#0055d5]"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                jayavignesh.dev
+              </a>
+              <a
+                href="https://www.linkedin.com/in/jayavigneshj/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-white px-3 font-medium text-[#0055d5] hover:border-[#0055d5]"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/i-viki/pressmark-pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-[#d2d9d4] bg-[#f0f0f0] px-3 font-medium text-black hover:bg-[#e4e7e5]"
+              >
+                GitHub <ExternalLink className="h-3 w-3 text-[#58635b]" />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#d2d9d4] pt-6 font-mono text-[12px] text-[#58635b]">
+            <span>Pressmark · Client-Side PDF Studio</span>
+            <span>All processing runs locally in your browser</span>
           </div>
         </div>
       </footer>
